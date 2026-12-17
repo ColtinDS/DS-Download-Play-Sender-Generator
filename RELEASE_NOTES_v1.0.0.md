@@ -12,7 +12,7 @@ This is the first release of the standalone ESP32-S3 Download Play sender genera
 
 The ZIP contains **no** Download Station dump, BIOS, selected `.nds`, generated firmware, or cached HaxxStation source. The first build can fetch the pinned HaxxStation source and verifies its hash. All compilation happens on the user's PC.
 
-**ZIP SHA-256:** `9d0ada2e7b92629324ff6fd2bd0b65af2c698d739e63e8f6b0897becd7a2c50f`
+**ZIP SHA-256:** `29ce46203faa85b426ccfaa1bcb5a117a1a0933d148c4e213b37349630eac570`
 
 ## Use and recovery
 

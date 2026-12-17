@@ -63,8 +63,6 @@ No date or compatibility claim is made for the planned ports. A firmware image m
 
 ## Credits and source
 
-- **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator builds on that base and the later 1.2.5 transfer work. The sender source retains Shinygati's MIT notice.
+- **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator builds on that base and the later 1.2.5 transfer work.
 - **shutterbug2000, Gericom, and Apache Thunder** are credited for the [HaxxStation exploit](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). Gericom also wrote the [dspatch Download Station patcher](https://github.com/Gericom/dspatch), which this builder ports to Python for the pinned patching path.
-- **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing; its MIT notice is retained.
-
-See [firmware licenses](builder/firmware/) and the [ZIP guide](builder/README.md) for the implementation boundary.
+- **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing.
