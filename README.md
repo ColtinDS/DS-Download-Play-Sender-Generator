@@ -46,6 +46,10 @@ The owner observed two intermittent quirks during hardware use:
 
 These resets are the usual recovery for minor connection or download stalls. A program that repeatedly fails after resets may have a different compatibility or build issue; the 4 MiB input limit does not promise that every `.nds` runs through Download Play.
 
+## Known program compatibility limit
+
+Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this. Its NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading, and resetting the DS or ESP32-S3 will not resolve a repeatable startup failure of this kind.
+
 ## What the builder changes
 
 The selected `.nds` is prepared for HaxxStation, packed with a menu and Station-derived assets, and compiled into an ESP32-S3 firmware image. The builder checks the input hashes, program sections, linker partition size, and final image size. It refuses to overwrite an existing output. Temporary patched and compiled files are removed after the build. The generated `.bin` contains your selected program and Station-derived assets, so keep it private if the inputs are private.

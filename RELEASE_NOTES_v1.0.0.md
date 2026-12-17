@@ -12,7 +12,7 @@ This is the first release of the standalone ESP32-S3 Download Play sender genera
 
 The ZIP contains **no** Download Station dump, BIOS, selected `.nds`, generated firmware, or cached HaxxStation source. The first build can fetch the pinned HaxxStation source and verifies its hash. All compilation happens on the user's PC.
 
-**ZIP SHA-256:** `29ce46203faa85b426ccfaa1bcb5a117a1a0933d148c4e213b37349630eac570`
+**ZIP SHA-256:** `98db64c4d1d9a51153314bba0e1b5121ef27184f8e8818fead063567f1d8611d`
 
 ## Use and recovery
 
@@ -21,6 +21,8 @@ Extract the ZIP, install Python 3 and ESP-IDF 5.5.6 locally, run **Build with my
 The builder can be extracted anywhere on your PC. It temporarily maps the discovered local toolchain to an available drive letter while compiling, then removes that mapping.
 
 The owner observed two intermittent quirks. If HaxxStation opens without connecting to the sender Wi-Fi, normally restart the ESP32-S3 and reset the DS, then retry. If the DS Download Play progress does not advance for **more than 15 seconds**, normally reset both the DS and ESP32-S3 before trying again.
+
+**Known compatibility limit:** Some programs finish transferring and show the final Nintendo logo but then black-screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) is one example: its NitroFS assets were packed intact, and a likely cause is the filesystem support it expects from a loader. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The 4 MiB input limit does not guarantee that every program can start after transfer.
 
 ## Planned update
 

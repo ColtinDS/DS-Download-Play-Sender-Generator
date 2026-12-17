@@ -27,7 +27,7 @@ The result dialog shows the image size, SHA-256, and whether a BIOS slot was fil
 
 ## Flash and use
 
-[Flash the generated `.bin` to the **matching ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) using the ESP Web Tool or your usual local ESP flashing tool. Select the board's working serial/COM port. A board with two USB connectors may expose different ports. Do not flash an ESP32-S3 image to an ESP-32, S2, C3, C5, or C6.
+[Flash the generated `.bin` to the **matching ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) using the ESP Web Tool or your usual local ESP flashing tool. If your board has two USB-C ports, use the one labeled **COM** for flashing and select its serial/COM port. After flashing and resetting the board, either USB-C port can power it. Do not flash an ESP32-S3 image to an ESP-32, S2, C3, C5, or C6.
 
 Power the S3, open **DS Download Play** on the DS, select the advertised HaxxStation sender, then choose the program from its menu. A program's own startup, memory, storage, or hardware requirements still apply after transfer. The 4 MiB limit is an **input size limit**, not a guarantee that every `.nds` will boot through Download Play.
 
@@ -40,7 +40,11 @@ The project owner hardware-tested this generator **using a USA DS Download Stati
 | HaxxStation opens but does not connect to the sender Wi-Fi | Normally restart the ESP32-S3, reset the DS, and try again. |
 | The DS Download Play download stops advancing for **more than 15 seconds** | Normally reset both the DS and ESP32-S3, then restart Download Play. |
 
-These are retry steps for intermittent connection or transfer stalls. They do not prove a particular `.nds` is compatible. If the same program repeatedly fails after resets, inspect `build\last-build.log`, verify the selected board and flash capacity, and try a small known-working homebrew program.
+These are retry steps for intermittent connection or transfer stalls. They do not prove a particular `.nds` is compatible. If a program repeatedly black-screens after the final Nintendo logo, see the compatibility limit below; the build log only covers compilation, not the program's runtime.
+
+## Known program compatibility limit
+
+Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this. Its NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading. Resetting the DS or ESP32-S3 helps intermittent transfer stalls, but it will not resolve a repeatable startup failure of this kind.
 
 ## How the BIOS input is used
 
