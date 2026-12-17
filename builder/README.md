@@ -2,7 +2,7 @@
 
 Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for flashing at address `0x0`.
 
-The sender uses the transfer handling from the GBARunner 3 Celio **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original 1.2.5 project and release are separate.
+The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original Celio project and release are separate.
 
 ## What you need
 
@@ -33,7 +33,7 @@ Power the S3, open **DS Download Play** on the DS, select the advertised HaxxSta
 
 ## Common recovery steps
 
-The project owner hardware-tested this generator and reported successful transfers. Two intermittent quirks remain:
+The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. Two intermittent quirks remain:
 
 | What you see | Quick recovery |
 | --- | --- |
@@ -58,7 +58,7 @@ The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker chec
 
 ## Source, privacy, and roadmap
 
-The firmware radio and transfer logic is derived from the [GBARunner 3 Celio 1.2.5 S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The builder uses a pinned Python port of [Gericom's dspatch](https://github.com/Gericom/dspatch); HaxxStation also credits shutterbug2000 and Apache Thunder. The firmware retains the Shinygati MIT notice and FIX94's MIT notice for the sender reference. See `firmware\LICENSE` and `firmware\LICENSE-FIX94.txt`.
+The original ESP32-S3 sender firmware base was developed by **Shinygati** for [GBARunner 3 Celio 1.2.2 Download Play](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2); this generator uses its later [1.2.5 transfer logic](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The original [HaxxStation announcement](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/) credits **shutterbug2000, Gericom, and Apache Thunder** for the exploit. **Gericom** also made the [dspatch patcher](https://github.com/Gericom/dspatch), ported here to Python for the pinned patching path. **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing. The firmware retains Shinygati's and FIX94's MIT notices in `firmware\LICENSE` and `firmware\LICENSE-FIX94.txt`.
 
 Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
 

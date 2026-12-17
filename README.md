@@ -2,9 +2,9 @@
 
 Build an **ESP32-S3 DS Download Play sender** for a Nintendo DS program you choose. Version **1.0.0** accepts your own USA DS Download Station Volume 1 dump, your own 16 KiB GBA BIOS, and a `.nds` file up to **4 MiB (4,194,304 bytes)**. It produces a merged ESP32-S3 firmware image to flash at address `0x0`.
 
-The transfer logic comes from the [GBARunner 3 Celio 1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The generator rebuilds the Download Play payload for the selected program and links it into the sender locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
+The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
-The project owner tested the generator on a real DS and ESP32-S3 and reported that it works. There are intermittent connection and transfer stalls; the quick recovery steps are below. Local compilation also passed with both a 262,144-byte program and a structurally valid 4,194,304-byte test program. The maximum-size compile produced a 5,320,864-byte image for an 8 MB flash layout. A successful compile does not establish that every `.nds` will boot on DS hardware.
+The project owner tested the generator on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump** and reported that it works. There are intermittent connection and transfer stalls; the quick recovery steps are below. Local compilation also passed with both a 262,144-byte program and a structurally valid 4,194,304-byte test program. The maximum-size compile produced a 5,320,864-byte image for an 8 MB flash layout. A successful compile does not establish that every `.nds` will boot on DS hardware.
 
 ## Download
 
@@ -63,4 +63,8 @@ No date or compatibility claim is made for the planned ports. A firmware image m
 
 ## Credits and source
 
-This project builds on the [GBARunner 3 Celio 1.2.5](https://github.com/ColtinDS/GBARunner-3-Celio) S3 sender. Its HaxxStation patching path uses Gericom's dspatch work and credits shutterbug2000 and Apache Thunder. The sender source retains Shinygati's MIT notice and the MIT notice for FIX94's Wii DS ROM Sender reference. See [firmware licenses](builder/firmware/) and the [ZIP guide](builder/README.md) for the implementation boundary.
+- **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator builds on that base and the later 1.2.5 transfer work. The sender source retains Shinygati's MIT notice.
+- **shutterbug2000, Gericom, and Apache Thunder** are credited for the [HaxxStation exploit](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). Gericom also wrote the [dspatch Download Station patcher](https://github.com/Gericom/dspatch), which this builder ports to Python for the pinned patching path.
+- **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing; its MIT notice is retained.
+
+See [firmware licenses](builder/firmware/) and the [ZIP guide](builder/README.md) for the implementation boundary.

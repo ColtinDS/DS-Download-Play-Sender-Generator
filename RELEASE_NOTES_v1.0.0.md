@@ -1,8 +1,8 @@
 # DS Download Play Sender Generator ESP-32S3 1.0.0
 
-This is the first release of the standalone ESP32-S3 Download Play sender generator. It builds a sender for an owner-selected DS `.nds` of up to **4 MiB (4,194,304 bytes)** from the user's own **USA DS Download Station Volume 1** dump and **16 KiB GBA BIOS**. The sender uses transfer handling from GBARunner 3 Celio 1.2.5. The generator, its source, and these instructions are separate from the GBARunner 3 Celio release.
+This is the first release of the standalone ESP32-S3 Download Play sender generator. It builds a sender for an owner-selected DS `.nds` of up to **4 MiB (4,194,304 bytes)** from the user's own **USA DS Download Station Volume 1** dump and **16 KiB GBA BIOS**. The ESP32-S3 sender began with **Shinygati's firmware base for GBARunner 3 Celio 1.2.2 Download Play** and uses later 1.2.5 transfer handling. The generator, its source, and these instructions are separate from the GBARunner 3 Celio release.
 
-**Hardware status:** The project owner tested this generator on a DS and ESP32-S3 and reported successful use. Individual `.nds` compatibility still depends on the program. A locally linked firmware image alone is not a hardware test.
+**Hardware status:** The project owner tested this generator on a DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump** and reported successful use. Individual `.nds` compatibility still depends on the program. A locally linked firmware image alone is not a hardware test.
 
 ## Included
 
@@ -12,7 +12,7 @@ This is the first release of the standalone ESP32-S3 Download Play sender genera
 
 The ZIP contains **no** Download Station dump, BIOS, selected `.nds`, generated firmware, or cached HaxxStation source. The first build can fetch the pinned HaxxStation source and verifies its hash. All compilation happens on the user's PC.
 
-**ZIP SHA-256:** `c560e751da2e26477ed052bd6834e335f4588bd0fdcacdc9cd6d5bb8ee76cd41`
+**ZIP SHA-256:** `9d0ada2e7b92629324ff6fd2bd0b65af2c698d739e63e8f6b0897becd7a2c50f`
 
 ## Use and recovery
 
@@ -23,3 +23,9 @@ The owner observed two intermittent quirks. If HaxxStation opens without connect
 ## Planned update
 
 A future release is planned to add sender builds for **ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6**. Those chips are not included in 1.0.0. Each needs its own image and hardware verification; no release date is promised.
+
+## Credits
+
+- **Shinygati**: original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2).
+- **shutterbug2000, Gericom, and Apache Thunder**: [HaxxStation exploit](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). **Gericom** also developed [dspatch](https://github.com/Gericom/dspatch).
+- **FIX94**: Wii DS ROM Sender framing reference used by the sender implementation.
