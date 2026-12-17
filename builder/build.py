@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from tools.make_sender import STATION_SHA1, build_sender
@@ -53,7 +54,28 @@ def insert_bios_if_reserved(nds, bios):
     return nds[:slot] + bios + nds[slot + len(bios):], True
 
 
-def idf_tools():
+@contextmanager
+def toolchain_drive():
+    if local_idf.BUNDLED is None:
+        yield None
+        return
+    for letter in "XYZWVUTSR":
+        drive = f"{letter}:"
+        if Path(drive + "\\").exists():
+            continue
+        result = subprocess.run(["subst", drive, str(local_idf.BUNDLED)],
+                                capture_output=True, text=True)
+        if result.returncode:
+            continue
+        try:
+            yield drive
+        finally:
+            subprocess.run(["subst", drive, "/D"], check=True)
+        return
+    raise RuntimeError("Could not create a temporary drive mapping for the ESP-IDF toolchain.")
+
+
+def idf_tools(mapped=None):
     env, python, command = local_idf.esp_idf("gcc", "esp32s3")
     configs = sorted((local_idf.TOOLS_ROOT / "tools" /
                       "xtensa-esp-elf").glob("*/xtensa-esp-elf/lib/xtensa_esp32s3.so"))
@@ -62,12 +84,11 @@ def idf_tools():
             f"ESP-IDF Xtensa ESP32-S3 configuration is missing under {local_idf.TOOLS_ROOT}.")
     config = configs[-1]
     env["XTENSA_GNU_CONFIG"] = config.name
-    mapped = os.environ.get("S3_TOOLCHAIN_DRIVE")
     if mapped and local_idf.BUNDLED is not None:
         original = str(local_idf.BUNDLED)
         for name in ("PATH", "IDF_PATH", "IDF_TOOLS_PATH", "ESP_ROM_ELF_DIR"):
             if name in env:
-                env[name] = env[name].replace(original, str(Path(mapped) / "toolchains"))
+                env[name] = env[name].replace(original, mapped)
     return env, python, command
 
 
@@ -97,7 +118,7 @@ def build(station_path, bios_path, nds_path, output, flash_size="8MB"):
         raise FileExistsError(f"Output already exists: {output}")
     work_parent = ROOT / "build"
     work_parent.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="universal-", dir=work_parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix="universal-", dir=work_parent) as temporary, toolchain_drive() as mapped:
         work = Path(temporary)
         sender = work / "sender.nds"
         sender.write_bytes(build_sender(station, nds))
@@ -114,7 +135,7 @@ def build(station_path, bios_path, nds_path, output, flash_size="8MB"):
         config.write_text(config.read_text().replace(
             "CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y",
             f"CONFIG_ESPTOOLPY_FLASHSIZE_{flash_size}=y"))
-        env, python, idf = idf_tools()
+        env, python, idf = idf_tools(mapped)
         build_dir = work / "idf-build"
         log = ROOT / "build" / "last-build.log"
         run_logged(idf + ["-C", project, "-B", build_dir,

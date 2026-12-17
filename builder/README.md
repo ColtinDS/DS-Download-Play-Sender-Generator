@@ -54,7 +54,7 @@ Run **Build CLI.cmd** from this folder if you want to specify paths directly:
 & '.\Build CLI.cmd' --station 'C:\path\to\station.nds' --bios 'C:\path\to\bios.bin' --nds 'C:\path\to\program.nds' --output 'C:\path\to\sender.bin' --flash-size 8MB
 ```
 
-The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. The batch launchers temporarily map a bundled toolchain to `X:` when one is found beside this folder, to avoid the Windows Xtensa compiler path problem; they remove the mapping when the build ends. An installed `C:\Espressif` toolchain does not need that mapping.
+The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. When using a toolchain bundle, the builder temporarily maps its discovered location to an available drive letter for the Windows Xtensa compiler, regardless of where you extract the ZIP. It removes that mapping when the build ends. An installed `C:\Espressif` toolchain does not need the mapping.
 
 ## Source, privacy, and roadmap
 
