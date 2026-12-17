@@ -30,7 +30,7 @@ The builder looks for an ESP-IDF 5.5.6 installation in `C:\Espressif`, `IDF_PATH
 2. Double-click **Build with my files.cmd** in the extracted folder.
 3. Choose the USA Station dump, BIOS, and program `.nds` when prompted.
 4. Choose a new output `.bin` file and wait for the build result. The first full compile can take several minutes.
-5. [Flash that `.bin` to your **ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local flashing tool. Select the board's correct serial/COM port.
+5. [Flash that `.bin` to your **ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local flashing tool. If your board has two USB-C ports, connect to the one labeled **COM** for flashing, then select its serial/COM port.
 6. On the DS, open **DS Download Play**, select HaxxStation, and choose the program.
 
 The detailed [ZIP guide](builder/README.md) covers command-line use, flash size choices, BIOS slot behavior, logs, and privacy.
