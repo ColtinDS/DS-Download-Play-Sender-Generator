@@ -1,0 +1,12 @@
+# Local user inputs, generated payloads, and build outputs
+*.nds
+*.bin
+assets.json
+builder/build/
+builder/out/
+builder/firmware/main/assets.bin
+builder/toolchains/
+dist/
+__pycache__/
+*.pyc
+.DS_Store

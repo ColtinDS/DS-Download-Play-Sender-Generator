@@ -1,0 +1,66 @@
+# DS Download Play Sender Generator ESP-32S3
+
+Build an **ESP32-S3 DS Download Play sender** for a Nintendo DS program you choose. Version **1.0.0** accepts your own USA DS Download Station Volume 1 dump, your own 16 KiB GBA BIOS, and a `.nds` file up to **4 MiB (4,194,304 bytes)**. It produces a merged ESP32-S3 firmware image to flash at address `0x0`.
+
+The transfer logic comes from the [GBARunner 3 Celio 1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The generator rebuilds the Download Play payload for the selected program and links it into the sender locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
+
+The project owner tested the generator on a real DS and ESP32-S3 and reported that it works. There are intermittent connection and transfer stalls; the quick recovery steps are below. Local compilation also passed with both a 262,144-byte program and a structurally valid 4,194,304-byte test program. The maximum-size compile produced a 5,320,864-byte image for an 8 MB flash layout. A successful compile does not establish that every `.nds` will boot on DS hardware.
+
+## Download
+
+Get the **v1.0.0 ZIP** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/releases/tag/v1.0.0). It contains the builder source, Windows launchers, firmware source, and a detailed [builder guide](builder/README.md). No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed.
+
+You can also inspect the [builder source](builder/) in this repository. The release ZIP is intended as the starting point for Windows users.
+
+## Requirements
+
+| Item | Requirement |
+| --- | --- |
+| Computer | Windows 11, Python 3 with Tkinter, and a **local ESP-IDF 5.5.6** installation with ESP32-S3 Xtensa GCC |
+| Board | ESP32-S3; **8 MB or more flash** for the full 4 MiB program input range |
+| Station | Your own **DS Download Station Volume 1 (USA)** dump, SHA-1 `f18b55f3e1259c03e10d0ecb549693b42905ceb5` |
+| BIOS | Your own **16 KiB GBA BIOS**, SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492` |
+| Program | A DS `.nds` up to **4,194,304 bytes**, with valid ARM9 and ARM7 sections |
+
+The builder looks for an ESP-IDF 5.5.6 installation in `C:\Espressif`, `IDF_PATH`/`IDF_TOOLS_PATH`, or a toolchain bundle selected with `DSGBALINK_TOOLCHAINS`. Everything compiles on your PC. The first run may fetch a pinned HaxxStation patch source file from [Gericom's dspatch](https://github.com/Gericom/dspatch); the builder checks its hash.
+
+## Quick start
+
+1. Download and extract the release ZIP. Keep its files and subfolders together.
+2. Double-click **Build with my files.cmd** in the extracted folder.
+3. Choose the USA Station dump, BIOS, and program `.nds` when prompted.
+4. Choose a new output `.bin` file and wait for the build result. The first full compile can take several minutes.
+5. Flash that `.bin` to your **ESP32-S3** at address **`0x0`** with the [ESP Web Tool](https://esptool.spacehuhn.com/) or your usual local flashing tool. Select the board's correct serial/COM port.
+6. On the DS, open **DS Download Play**, select HaxxStation, and choose the program.
+
+The detailed [ZIP guide](builder/README.md) covers command-line use, flash size choices, BIOS slot behavior, logs, and privacy.
+
+## If the connection stalls
+
+The owner observed two intermittent quirks during hardware use:
+
+| Symptom | Normal recovery |
+| --- | --- |
+| HaxxStation opens but does not connect to the sender Wi-Fi | Restart the ESP32-S3 and reset the DS, then retry. |
+| DS Download Play progress stops for **more than 15 seconds** | Reset the DS and ESP32-S3, then start Download Play again. |
+
+These resets are the usual recovery for minor connection or download stalls. A program that repeatedly fails after resets may have a different compatibility or build issue; the 4 MiB input limit does not promise that every `.nds` runs through Download Play.
+
+## What the builder changes
+
+The selected `.nds` is prepared for HaxxStation, packed with a menu and Station-derived assets, and compiled into an ESP32-S3 firmware image. The builder checks the input hashes, program sections, linker partition size, and final image size. It refuses to overwrite an existing output. Temporary patched and compiled files are removed after the build. The generated `.bin` contains your selected program and Station-derived assets, so keep it private if the inputs are private.
+
+The requested BIOS is always validated. Generic `.nds` programs have no standard BIOS location. If the program has the **exact reserved GBARunner BIOS slot**, the builder fills it; otherwise the program is left unchanged and the result says **BIOS embedded: no**. There are no guessed binary patches.
+
+## Platform plan
+
+| Version | Sender boards | Status |
+| --- | --- | --- |
+| **1.0.0** | **ESP32-S3** | Released in this repository |
+| Future update | ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, ESP32-C6 | Planned; separate images and hardware verification needed |
+
+No date or compatibility claim is made for the planned ports. A firmware image must match the chip it was built for.
+
+## Credits and source
+
+This project builds on the [GBARunner 3 Celio 1.2.5](https://github.com/ColtinDS/GBARunner-3-Celio) S3 sender. Its HaxxStation patching path uses Gericom's dspatch work and credits shutterbug2000 and Apache Thunder. The sender source retains Shinygati's MIT notice and the MIT notice for FIX94's Wii DS ROM Sender reference. See [firmware licenses](builder/firmware/) and the [ZIP guide](builder/README.md) for the implementation boundary.

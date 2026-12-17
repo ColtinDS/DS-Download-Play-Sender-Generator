@@ -1,0 +1,65 @@
+# DS Download Play Sender Generator ESP-32S3
+
+Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for flashing at address `0x0`.
+
+The sender uses the transfer handling from the GBARunner 3 Celio **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original 1.2.5 project and release are separate.
+
+## What you need
+
+- Windows 11 and Python 3 with Tkinter for the file picker.
+- A local **ESP-IDF 5.5.6** installation with the ESP32-S3 Xtensa GCC toolchain, CMake, Ninja, and its Python environment. The Windows ESP-IDF installer normally places these under `C:\Espressif`. You can instead set `IDF_PATH` and `IDF_TOOLS_PATH`, or set `DSGBALINK_TOOLCHAINS` to a folder containing `esp-idf-v5.5.6` and `idf-tools`.
+- An ESP32-S3 board with **at least 8 MB of flash** to allow the full 4 MiB `.nds` input range. The command line can target 4 MB flash for smaller programs or 16 MB flash for larger boards. Check your actual board capacity before flashing.
+- Your own DS Download Station Volume 1 (USA) dump. The accepted SHA-1 is `f18b55f3e1259c03e10d0ecb549693b42905ceb5`.
+- Your own 16 KiB GBA BIOS. The accepted SHA-1 is `300c20df6731a33952ded8c436f7f186d25d3492`.
+- A DS `.nds` program up to 4 MiB. Its ARM9 and ARM7 sections must be valid.
+
+No Station dump, BIOS, selected program, completed sender firmware, or game ROM is included in this ZIP. The first build may download Gericom's **pinned HaxxStation patch source** and verifies its hash before using it. Building and compiling happen on your PC.
+
+## Build with the file picker
+
+1. Extract the whole ZIP to a folder on your PC. Keep its subfolders together.
+2. Double-click **Build with my files.cmd**.
+3. Pick the USA Download Station `.nds`, your GBA BIOS, and the `.nds` you want to send.
+4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.
+5. Wait for **Build complete**. A full first compile can take several minutes. The window stays open and the log is written to `build\last-build.log`.
+
+The result dialog shows the image size, SHA-256, and whether a BIOS slot was filled. A completed build is a linked and merged firmware image; it has not been tested on your DS simply because compilation succeeded.
+
+## Flash and use
+
+Flash the generated `.bin` to the **matching ESP32-S3** at address **`0x0`** using the [ESP Web Tool](https://esptool.spacehuhn.com/) or your usual local ESP flashing tool. Select the board's working serial/COM port. A board with two USB connectors may expose different ports. Do not flash an ESP32-S3 image to an ESP-32, S2, C3, C5, or C6.
+
+Power the S3, open **DS Download Play** on the DS, select the advertised HaxxStation sender, then choose the program from its menu. A program's own startup, memory, storage, or hardware requirements still apply after transfer. The 4 MiB limit is an **input size limit**, not a guarantee that every `.nds` will boot through Download Play.
+
+## Common recovery steps
+
+The project owner hardware-tested this generator and reported successful transfers. Two intermittent quirks remain:
+
+| What you see | Quick recovery |
+| --- | --- |
+| HaxxStation opens but does not connect to the sender Wi-Fi | Normally restart the ESP32-S3, reset the DS, and try again. |
+| The DS Download Play download stops advancing for **more than 15 seconds** | Normally reset both the DS and ESP32-S3, then restart Download Play. |
+
+These are retry steps for intermittent connection or transfer stalls. They do not prove a particular `.nds` is compatible. If the same program repeatedly fails after resets, inspect `build\last-build.log`, verify the selected board and flash capacity, and try a small known-working homebrew program.
+
+## How the BIOS input is used
+
+The BIOS is always validated because it is one of the requested inputs. A generic `.nds` has **no standard location for a GBA BIOS**. If the selected program has the exact reserved 16 KiB BIOS slot used by the GBARunner source template, the builder fills that slot. Otherwise, it leaves the `.nds` bytes unchanged and reports **BIOS embedded: no**. The builder does not guess a location or patch an unrelated program.
+
+## Command line
+
+Run **Build CLI.cmd** from this folder if you want to specify paths directly:
+
+```powershell
+& '.\Build CLI.cmd' --station 'C:\path\to\station.nds' --bios 'C:\path\to\bios.bin' --nds 'C:\path\to\program.nds' --output 'C:\path\to\sender.bin' --flash-size 8MB
+```
+
+The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. The batch launchers temporarily map a bundled toolchain to `X:` when one is found beside this folder, to avoid the Windows Xtensa compiler path problem; they remove the mapping when the build ends. An installed `C:\Espressif` toolchain does not need that mapping.
+
+## Source, privacy, and roadmap
+
+The firmware radio and transfer logic is derived from the [GBARunner 3 Celio 1.2.5 S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The builder uses a pinned Python port of [Gericom's dspatch](https://github.com/Gericom/dspatch); HaxxStation also credits shutterbug2000 and Apache Thunder. The firmware retains the Shinygati MIT notice and FIX94's MIT notice for the sender reference. See `firmware\LICENSE` and `firmware\LICENSE-FIX94.txt`.
+
+Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
+
+Version 1.0.0 supports **ESP32-S3**. A future update is planned for **ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6**. Those ports are outside this release and require their own flash images and hardware checks. No date is promised.

@@ -1,0 +1,161 @@
+"""Build an ESP32-S3 Download Play sender from user-selected local files."""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from tools.make_sender import STATION_SHA1, build_sender
+from tools.prepare_assets import pack
+import local_idf
+
+
+ROOT = Path(__file__).resolve().parent
+BIOS_SHA1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+BIOS_PLACEHOLDER = b"DSGBALink BIOS placeholder v1".ljust(16384, b"\0")
+MAX_NDS = 4 * 1024 * 1024
+FLASH_SIZES = {"4MB": 4 * 1024 * 1024, "8MB": 8 * 1024 * 1024,
+               "16MB": 16 * 1024 * 1024}
+APP_SIZES = {"4MB": "0x3f0000", "8MB": "0x7f0000", "16MB": "0xff0000"}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def check_nds(data):
+    if not 0x160 <= len(data) <= MAX_NDS:
+        raise ValueError("The selected .nds must be at least 0x160 bytes and at most 4 MiB (4,194,304 bytes).")
+    for offset, size_offset, label in ((0x20, 0x2C, "ARM9"),
+                                       (0x30, 0x3C, "ARM7")):
+        start = struct.unpack_from("<I", data, offset)[0]
+        size = struct.unpack_from("<I", data, size_offset)[0]
+        if start < 0x160 or not size or start + size > len(data):
+            raise ValueError(f"The .nds has an invalid {label} section.")
+
+
+def insert_bios_if_reserved(nds, bios):
+    """Replace only the exact BIOS slot used by the 1.2.5 runner template."""
+    arm9_start = struct.unpack_from("<I", nds, 0x20)[0]
+    arm9_length = struct.unpack_from("<I", nds, 0x2C)[0]
+    arm9_end = arm9_start + arm9_length
+    slot = nds.find(BIOS_PLACEHOLDER, arm9_start, arm9_end)
+    if slot < 0:
+        return nds, False
+    if nds.find(BIOS_PLACEHOLDER, slot + 1, arm9_end) >= 0:
+        raise ValueError("The .nds has more than one reserved BIOS slot.")
+    return nds[:slot] + bios + nds[slot + len(bios):], True
+
+
+def idf_tools():
+    env, python, command = local_idf.esp_idf("gcc", "esp32s3")
+    config = next((local_idf.TOOLS_ROOT / "tools" /
+                   "xtensa-esp-elf").glob("*/xtensa-esp-elf/lib/xtensa_esp32s3.so"))
+    env["XTENSA_GNU_CONFIG"] = str(config)
+    mapped = os.environ.get("S3_TOOLCHAIN_DRIVE")
+    if mapped and local_idf.BUNDLED is not None:
+        original = str(local_idf.BUNDLED)
+        for name in ("PATH", "IDF_PATH", "IDF_TOOLS_PATH", "ESP_ROM_ELF_DIR"):
+            if name in env:
+                env[name] = env[name].replace(original, str(Path(mapped) / "toolchains"))
+    return env, python, command
+
+
+def run_logged(command, env, log):
+    with log.open("w", encoding="utf-8", errors="replace") as stream:
+        result = subprocess.run([str(arg) for arg in command], env=env,
+                                stdout=stream, stderr=subprocess.STDOUT)
+    if result.returncode:
+        tail = "\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-35:])
+        raise RuntimeError(f"Build command failed ({result.returncode}). Log: {log}\n{tail}")
+
+
+def build(station_path, bios_path, nds_path, output, flash_size="8MB"):
+    if flash_size not in FLASH_SIZES:
+        raise ValueError("Flash size must be 4MB, 8MB, or 16MB.")
+    station = Path(station_path).read_bytes()
+    bios = Path(bios_path).read_bytes()
+    nds = Path(nds_path).read_bytes()
+    if hashlib.sha1(station).hexdigest() != STATION_SHA1:
+        raise ValueError(f"Station must be DS Download Station Volume 1 (USA), SHA-1 {STATION_SHA1}.")
+    if len(bios) != 16384 or hashlib.sha1(bios).hexdigest() != BIOS_SHA1:
+        raise ValueError(f"BIOS must be the 16 KiB GBA BIOS, SHA-1 {BIOS_SHA1}.")
+    check_nds(nds)
+    nds, bios_embedded = insert_bios_if_reserved(nds, bios)
+    output = Path(output).resolve()
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    work_parent = ROOT / "build"
+    work_parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="universal-", dir=work_parent) as temporary:
+        work = Path(temporary)
+        sender = work / "sender.nds"
+        sender.write_bytes(build_sender(station, nds))
+        project = work / "firmware"
+        shutil.copytree(ROOT / "firmware", project)
+        pack(sender, project / "main" / "assets.bin")
+        partition_file = project / "partitions.csv"
+        partition_file.write_text(
+            "# Name, Type, SubType, Offset, Size\n"
+            "nvs, data, nvs, 0x9000, 0x6000\n"
+            "phy_init, data, phy, 0xf000, 0x1000\n"
+            f"factory, app, factory, 0x10000, {APP_SIZES[flash_size]}\n")
+        config = project / "sdkconfig.defaults"
+        config.write_text(config.read_text().replace(
+            "CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y",
+            f"CONFIG_ESPTOOLPY_FLASHSIZE_{flash_size}=y"))
+        env, python, idf = idf_tools()
+        build_dir = work / "idf-build"
+        log = ROOT / "build" / "last-build.log"
+        run_logged(idf + ["-C", project, "-B", build_dir,
+                          f"-DSDKCONFIG={build_dir / 'sdkconfig'}",
+                          "-DIDF_TARGET=esp32s3", "-DIDF_TOOLCHAIN=gcc",
+                          "-DCMAKE_DISABLE_FIND_PACKAGE_Git=TRUE", "build"], env, log)
+        flasher = json.loads((build_dir / "flasher_args.json").read_text())
+        settings = flasher["flash_settings"]
+        if settings["flash_size"] != flash_size:
+            raise RuntimeError(f"Unexpected build flash size: {settings['flash_size']}")
+        parts = []
+        for offset, filename in sorted(flasher["flash_files"].items(),
+                                       key=lambda item: int(item[0], 16)):
+            parts.extend((offset, build_dir / filename))
+        merged = work / "merged.bin"
+        run_logged([python, "-m", "esptool", "--chip", "esp32s3",
+                    "merge_bin", "-o", merged,
+                    "--flash_mode", settings["flash_mode"],
+                    "--flash_freq", settings["flash_freq"],
+                    "--flash_size", settings["flash_size"], *parts], env,
+                   ROOT / "build" / "last-merge.log")
+        image = merged.read_bytes()
+        if len(image) > FLASH_SIZES[flash_size]:
+            raise ValueError(f"Firmware is {len(image):,} bytes, above {flash_size} flash capacity.")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(image)
+        return {"path": str(output), "bytes": len(image), "sha256": digest(image),
+                "nds_bytes": len(nds), "flash_size": flash_size,
+                "bios_embedded": bios_embedded}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--station", type=Path, required=True)
+    parser.add_argument("--bios", type=Path, required=True)
+    parser.add_argument("--nds", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--flash-size", choices=FLASH_SIZES, default="8MB")
+    args = parser.parse_args()
+    result = build(args.station, args.bios, args.nds, args.output, args.flash_size)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError) as error:
+        sys.exit(f"Build failed: {error}")
