@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator ESP-32S3
 
-Build an **ESP32-S3 DS Download Play sender** for a Nintendo DS program you choose. Version **1.0.0** accepts your own USA DS Download Station Volume 1 dump, your own 16 KiB GBA BIOS, and a `.nds` file up to **4 MiB (4,194,304 bytes)**. It produces a merged ESP32-S3 firmware image to flash at address `0x0`.
+Build an **ESP32-S3 DS Download Play sender** for a Nintendo DS program you choose. Version **1.0.0** accepts your own USA DS Download Station Volume 1 dump, your own 16 KiB GBA BIOS, and a `.nds` file up to **4 MiB (4,194,304 bytes)**. It produces a merged ESP32-S3 firmware image to [flash at address `0x0`](https://esptool.spacehuhn.com/).
 
 The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
@@ -30,7 +30,7 @@ The builder looks for an ESP-IDF 5.5.6 installation in `C:\Espressif`, `IDF_PATH
 2. Double-click **Build with my files.cmd** in the extracted folder.
 3. Choose the USA Station dump, BIOS, and program `.nds` when prompted.
 4. Choose a new output `.bin` file and wait for the build result. The first full compile can take several minutes.
-5. Flash that `.bin` to your **ESP32-S3** at address **`0x0`** with the [ESP Web Tool](https://esptool.spacehuhn.com/) or your usual local flashing tool. Select the board's correct serial/COM port.
+5. [Flash that `.bin` to your **ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local flashing tool. Select the board's correct serial/COM port.
 6. On the DS, open **DS Download Play**, select HaxxStation, and choose the program.
 
 The detailed [ZIP guide](builder/README.md) covers command-line use, flash size choices, BIOS slot behavior, logs, and privacy.

@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator ESP-32S3
 
-Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for flashing at address `0x0`.
+Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
 
 The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original Celio project and release are separate.
 
@@ -27,7 +27,7 @@ The result dialog shows the image size, SHA-256, and whether a BIOS slot was fil
 
 ## Flash and use
 
-Flash the generated `.bin` to the **matching ESP32-S3** at address **`0x0`** using the [ESP Web Tool](https://esptool.spacehuhn.com/) or your usual local ESP flashing tool. Select the board's working serial/COM port. A board with two USB connectors may expose different ports. Do not flash an ESP32-S3 image to an ESP-32, S2, C3, C5, or C6.
+[Flash the generated `.bin` to the **matching ESP32-S3** at address **`0x0`**](https://esptool.spacehuhn.com/) using the ESP Web Tool or your usual local ESP flashing tool. Select the board's working serial/COM port. A board with two USB connectors may expose different ports. Do not flash an ESP32-S3 image to an ESP-32, S2, C3, C5, or C6.
 
 Power the S3, open **DS Download Play** on the DS, select the advertised HaxxStation sender, then choose the program from its menu. A program's own startup, memory, storage, or hardware requirements still apply after transfer. The 4 MiB limit is an **input size limit**, not a guarantee that every `.nds` will boot through Download Play.
 

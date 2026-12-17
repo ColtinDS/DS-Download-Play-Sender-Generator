@@ -16,7 +16,7 @@ The ZIP contains **no** Download Station dump, BIOS, selected `.nds`, generated 
 
 ## Use and recovery
 
-Extract the ZIP, install Python 3 and ESP-IDF 5.5.6 locally, run **Build with my files.cmd**, then flash the generated ESP32-S3 `.bin` at address **`0x0`** using the board's correct serial/COM port. Follow the detailed README inside the ZIP for requirements and input checks.
+Extract the ZIP, install Python 3 and ESP-IDF 5.5.6 locally, run **Build with my files.cmd**, then [flash the generated ESP32-S3 `.bin` at address **`0x0`**](https://esptool.spacehuhn.com/) using the board's correct serial/COM port. Follow the detailed README inside the ZIP for requirements and input checks.
 
 The owner observed two intermittent quirks. If HaxxStation opens without connecting to the sender Wi-Fi, normally restart the ESP32-S3 and reset the DS, then retry. If the DS Download Play progress does not advance for **more than 15 seconds**, normally reset both the DS and ESP32-S3 before trying again.
 
