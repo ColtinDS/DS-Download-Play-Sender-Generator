@@ -61,7 +61,7 @@ def idf_tools():
         raise FileNotFoundError(
             f"ESP-IDF Xtensa ESP32-S3 configuration is missing under {local_idf.TOOLS_ROOT}.")
     config = configs[-1]
-    env["XTENSA_GNU_CONFIG"] = str(config)
+    env["XTENSA_GNU_CONFIG"] = config.name
     mapped = os.environ.get("S3_TOOLCHAIN_DRIVE")
     if mapped and local_idf.BUNDLED is not None:
         original = str(local_idf.BUNDLED)
