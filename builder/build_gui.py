@@ -64,7 +64,7 @@ def main():
                 "Build complete", f"Saved: {value['path']}\n\nBytes: {value['bytes']:,}"
                 f"\nSHA-256: {value['sha256']}"
                 f"\nBIOS embedded: {'yes' if value['bios_embedded'] else 'no'}"
-                "\n\nThis image has not been hardware tested.")
+                "\n\nThe generator has been hardware tested. Test this new image on your DS.")
         else:
             messagebox.showerror("Build failed", value)
         root.destroy()

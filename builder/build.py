@@ -55,8 +55,12 @@ def insert_bios_if_reserved(nds, bios):
 
 def idf_tools():
     env, python, command = local_idf.esp_idf("gcc", "esp32s3")
-    config = next((local_idf.TOOLS_ROOT / "tools" /
-                   "xtensa-esp-elf").glob("*/xtensa-esp-elf/lib/xtensa_esp32s3.so"))
+    configs = sorted((local_idf.TOOLS_ROOT / "tools" /
+                      "xtensa-esp-elf").glob("*/xtensa-esp-elf/lib/xtensa_esp32s3.so"))
+    if not configs:
+        raise FileNotFoundError(
+            f"ESP-IDF Xtensa ESP32-S3 configuration is missing under {local_idf.TOOLS_ROOT}.")
+    config = configs[-1]
     env["XTENSA_GNU_CONFIG"] = str(config)
     mapped = os.environ.get("S3_TOOLCHAIN_DRIVE")
     if mapped and local_idf.BUNDLED is not None:
@@ -136,7 +140,8 @@ def build(station_path, bios_path, nds_path, output, flash_size="8MB"):
         if len(image) > FLASH_SIZES[flash_size]:
             raise ValueError(f"Firmware is {len(image):,} bytes, above {flash_size} flash capacity.")
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes(image)
+        with output.open("xb") as stream:
+            stream.write(image)
         return {"path": str(output), "bytes": len(image), "sha256": digest(image),
                 "nds_bytes": len(nds), "flash_size": flash_size,
                 "bios_embedded": bios_embedded}
