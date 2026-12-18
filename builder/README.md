@@ -6,7 +6,7 @@ The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [
 
 ## What you need
 
-- Windows 11 and [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter for the file picker.
+- Windows 11 and [Python 3 for Windows](https://www.python.org/downloads/windows/) for the file picker.
 - **ESP-IDF 5.5.6** with ESP32-S3 support. This is Espressif's free compiler and build-tool package. The builder runs it for you; no coding or editor is required.
 - An ESP32-S3 board with **at least 8 MB of flash** to allow the full 4 MiB `.nds` input range. The command line can target 4 MB flash for smaller programs or 16 MB flash for larger boards. Check your actual board capacity before flashing.
 - Your own DS Download Station Volume 1 (USA) dump. The accepted SHA-1 is `f18b55f3e1259c03e10d0ecb549693b42905ceb5`.

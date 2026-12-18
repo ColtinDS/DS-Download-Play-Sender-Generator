@@ -16,7 +16,7 @@ You can also inspect the [builder source](builder/) in this repository. The rele
 
 | Item | Requirement |
 | --- | --- |
-| Computer | Windows 11, [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter, and **ESP-IDF 5.5.6** with ESP32-S3 support |
+| Computer | Windows 11, [Python 3 for Windows](https://www.python.org/downloads/windows/) for the file picker, and **ESP-IDF 5.5.6** with ESP32-S3 support |
 | Board | ESP32-S3; **8 MB or more flash** for the full 4 MiB program input range |
 | Station | Your own **DS Download Station Volume 1 (USA)** dump, SHA-1 `f18b55f3e1259c03e10d0ecb549693b42905ceb5` |
 | BIOS | Your own **16 KiB GBA BIOS**, SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492` |
