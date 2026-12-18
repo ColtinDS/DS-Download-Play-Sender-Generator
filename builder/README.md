@@ -33,11 +33,12 @@ Power the S3, open **DS Download Play** on the DS, select the advertised HaxxSta
 
 ## Common recovery steps
 
-The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. Two intermittent quirks remain:
+The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. These intermittent quirks remain:
 
 | What you see | Quick recovery |
 | --- | --- |
 | HaxxStation opens but does not connect to the sender Wi-Fi | Normally restart the ESP32-S3, reset the DS, and try again. |
+| The connection rarely drops while inside HaxxStation | Restart the ESP32-S3 and reset the DS, then reopen DS Download Play. |
 | The DS Download Play download stops advancing for **more than 15 seconds** | Normally reset both the DS and ESP32-S3, then restart Download Play. |
 
 These are retry steps for intermittent connection or transfer stalls. They do not prove a particular `.nds` is compatible. If a program repeatedly black-screens after the final Nintendo logo, see the compatibility limit below; the build log only covers compilation, not the program's runtime.
