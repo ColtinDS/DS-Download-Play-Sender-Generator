@@ -53,7 +53,9 @@ These are retry steps for intermittent connection or transfer stalls. They do no
 
 ## Known program compatibility limit
 
-Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this. Its NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading. Resetting the DS or ESP32-S3 helps intermittent transfer stalls, but it will not resolve a repeatable startup failure of this kind.
+Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this; **FallingBird DS worked** in the owner's hardware test. Flappy Bird's NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading, and resetting the DS or ESP32-S3 will not resolve a repeatable startup failure of this kind.
+
+**Aperture Science DS** also failed in the owner's Download Play test: it began booting, then showed a white screen. The [game's installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) say it requires NitroFS and an `asds` folder beside the `.nds` when run from a flashcart. Download Play does not provide that flashcart file environment, so a startup file-access failure is a plausible cause. The white screen alone does not identify the exact failing call. A successful transfer or initial boot does not establish that a program will run through Download Play.
 
 ## How the BIOS input is used
 
