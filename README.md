@@ -37,11 +37,12 @@ The detailed [ZIP guide](builder/README.md) covers command-line use, flash size 
 
 ## If the connection stalls
 
-The owner observed two intermittent quirks during hardware use:
+The owner observed these intermittent quirks during hardware use:
 
 | Symptom | Normal recovery |
 | --- | --- |
 | HaxxStation opens but does not connect to the sender Wi-Fi | Restart the ESP32-S3 and reset the DS, then retry. |
+| The connection rarely drops while inside HaxxStation | Restart the ESP32-S3 and reset the DS, then reopen DS Download Play. |
 | DS Download Play progress stops for **more than 15 seconds** | Reset the DS and ESP32-S3, then start Download Play again. |
 
 These resets are the usual recovery for minor connection or download stalls. A program that repeatedly fails after resets may have a different compatibility or build issue; the 4 MiB input limit does not promise that every `.nds` runs through Download Play.
