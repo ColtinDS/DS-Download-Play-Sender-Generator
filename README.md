@@ -16,13 +16,21 @@ You can also inspect the [builder source](builder/) in this repository. The rele
 
 | Item | Requirement |
 | --- | --- |
-| Computer | Windows 11, Python 3 with Tkinter, and a **local ESP-IDF 5.5.6** installation with ESP32-S3 Xtensa GCC |
+| Computer | Windows 11, [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter, and **ESP-IDF 5.5.6** with ESP32-S3 support |
 | Board | ESP32-S3; **8 MB or more flash** for the full 4 MiB program input range |
 | Station | Your own **DS Download Station Volume 1 (USA)** dump, SHA-1 `f18b55f3e1259c03e10d0ecb549693b42905ceb5` |
 | BIOS | Your own **16 KiB GBA BIOS**, SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492` |
 | Program | A DS `.nds` up to **4,194,304 bytes**, with valid ARM9 and ARM7 sections |
 
-The builder looks for an ESP-IDF 5.5.6 installation in `C:\Espressif`, `IDF_PATH`/`IDF_TOOLS_PATH`, or a toolchain bundle selected with `DSGBALINK_TOOLCHAINS`. Everything compiles on your PC. The first run may fetch a pinned HaxxStation patch source file from [Gericom's dspatch](https://github.com/Gericom/dspatch); the builder checks its hash.
+### Install the Windows build tools
+
+ESP-IDF is Espressif's free software that turns the selected DS program into firmware for the ESP32-S3. You only need to install it; the builder runs the compiler for you. You do not need to write code or install an editor.
+
+1. Open [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**. Choose that small installer rather than an offline package for a different version.
+2. Run the installer and select **ESP-IDF v5.5.6** and **ESP32-S3** support. Keep its framework and tools under `C:\Espressif` so the builder can find them automatically. Let the installer finish downloading its compiler, CMake, Ninja, and Python build environment. Do not select a newer ESP-IDF version just because it is offered first; this builder was tested with v5.5.6.
+3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) for the builder's file picker. Its ESP-IDF Python environment is separate from the Python used to start the builder.
+
+If ESP-IDF is already installed elsewhere, the builder can use `IDF_PATH` and `IDF_TOOLS_PATH`, or a toolchain bundle selected with `DSGBALINK_TOOLCHAINS`; see the [detailed builder guide](builder/README.md). Everything compiles on your PC. The first run may fetch a pinned HaxxStation patch source file from [Gericom's dspatch](https://github.com/Gericom/dspatch); the builder checks its hash.
 
 ## Quick start
 

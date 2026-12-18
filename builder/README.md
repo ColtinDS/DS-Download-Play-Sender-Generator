@@ -6,14 +6,22 @@ The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [
 
 ## What you need
 
-- Windows 11 and Python 3 with Tkinter for the file picker.
-- A local **ESP-IDF 5.5.6** installation with the ESP32-S3 Xtensa GCC toolchain, CMake, Ninja, and its Python environment. The Windows ESP-IDF installer normally places these under `C:\Espressif`. You can instead set `IDF_PATH` and `IDF_TOOLS_PATH`, or set `DSGBALINK_TOOLCHAINS` to a folder containing `esp-idf-v5.5.6` and `idf-tools`.
+- Windows 11 and [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter for the file picker.
+- **ESP-IDF 5.5.6** with ESP32-S3 support. This is Espressif's free compiler and build-tool package. The builder runs it for you; no coding or editor is required.
 - An ESP32-S3 board with **at least 8 MB of flash** to allow the full 4 MiB `.nds` input range. The command line can target 4 MB flash for smaller programs or 16 MB flash for larger boards. Check your actual board capacity before flashing.
 - Your own DS Download Station Volume 1 (USA) dump. The accepted SHA-1 is `f18b55f3e1259c03e10d0ecb549693b42905ceb5`.
 - Your own 16 KiB GBA BIOS. The accepted SHA-1 is `300c20df6731a33952ded8c436f7f186d25d3492`.
 - A DS `.nds` program up to 4 MiB. Its ARM9 and ARM7 sections must be valid.
 
 No Station dump, BIOS, selected program, completed sender firmware, or game ROM is included in this ZIP. The first build may download Gericom's **pinned HaxxStation patch source** and verifies its hash before using it. Building and compiling happen on your PC.
+
+### Getting ESP-IDF on Windows
+
+1. Visit [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**. It is the small download that installs the framework and tools together; an ESP-IDF source archive alone is insufficient.
+2. Run it, choose **ESP-IDF v5.5.6** and **ESP32-S3** support, and install the framework and tools under `C:\Espressif`. Allow the downloads to finish. The builder has been tested with v5.5.6, so do not choose a newer version offered by default.
+3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) if needed for **Build with my files.cmd**. The ESP-IDF installer also provides a separate Python environment for compilation.
+
+The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and the tools installed under `C:\Espressif`. If you already installed them elsewhere, set `IDF_PATH` to the `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the matching tools root, or set `DSGBALINK_TOOLCHAINS` to a folder containing both `esp-idf-v5.5.6` and `idf-tools`.
 
 ## Build with the file picker
 
