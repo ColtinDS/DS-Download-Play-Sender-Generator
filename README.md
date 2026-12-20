@@ -10,12 +10,12 @@ The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA 
 
 Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/releases/tag/v1.0.1). It has two separate ZIPs:
 
-| Board chip | ZIP and guide | File picker input limit |
-| --- | --- | --- |
-| ESP32-S3 | The unchanged `DS-Download-Play-Sender-Generator-ESP-32S3-v1.0.0.zip`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board |
-| Original ESP-32/ESP-32S | `DS-Download-Play-Sender-Generator-Original-ESP-32S-v1.0.1.zip`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout |
+| Board chip | ZIP and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
+| --- | --- | --- | --- |
+| ESP32-S3 | The unchanged `DS-Download-Play-Sender-Generator-ESP-32S3-v1.0.0.zip`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
+| Original ESP-32/ESP-32S | `DS-Download-Play-Sender-Generator-Original-ESP-32S-v1.0.1.zip`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
 
-The S3 ZIP is copied byte for byte from v1.0.0; its builder and firmware are unchanged. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
+Both ZIPs are assets of the same v1.0.1 release. The S3 ZIP is copied byte for byte from v1.0.0; its builder and firmware are unchanged. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
 
 ## Requirements
 

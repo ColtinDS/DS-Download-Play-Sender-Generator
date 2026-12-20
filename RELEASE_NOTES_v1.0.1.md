@@ -4,10 +4,10 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 ## Download the ZIP for your board
 
-| Board | Release asset | Status |
-| --- | --- | --- |
-| ESP32-S3 | `DS-Download-Play-Sender-Generator-ESP-32S3-v1.0.0.zip` | Original v1.0.0 ZIP, copied unchanged into this release; owner-tested on DS hardware |
-| Original ESP-32/ESP-32S | `DS-Download-Play-Sender-Generator-Original-ESP-32S-v1.0.1.zip` | Separate builder; friend-tested with its automatic 4 MB file picker |
+| Board | Release asset | `.nds` limit | Status |
+| --- | --- | --- | --- |
+| ESP32-S3 | `DS-Download-Play-Sender-Generator-ESP-32S3-v1.0.0.zip` | Up to 4 MiB | Original v1.0.0 ZIP, copied unchanged into this release; owner-tested on DS hardware |
+| Original ESP-32/ESP-32S | `DS-Download-Play-Sender-Generator-Original-ESP-32S-v1.0.1.zip` | 2 MiB in the file picker; 3 MiB with an advanced 8 MB or 16 MB command-line layout | Separate builder; friend-tested with its automatic 4 MB file picker |
 
 Both ZIPs contain source and Windows launchers, not a DS Download Station dump, GBA BIOS, selected `.nds`, generated firmware, or cartridge data. Use only the ZIP matching the chip on your board. The [main README](README.md) links the [S3 guide](builder/README.md) and [original ESP-32 guide](builder_esp32/README.md).
 
