@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator ESP-32S3
 
-Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
+This Windows **ESP32-S3** builder first released in v1.0.0 and is included in the v1.0.1 ZIP beside a separate original ESP-32 builder. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
 
 The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original Celio project and release are separate.
 
@@ -17,8 +17,8 @@ No Station dump, BIOS, selected program, completed sender firmware, or game ROM 
 
 ### Getting ESP-IDF on Windows
 
-1. Visit [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**. It is the small download that installs the framework and tools together; an ESP-IDF source archive alone is insufficient.
-2. Run it, choose **ESP-IDF v5.5.6** and **ESP32-S3** support, and install the framework and tools under `C:\Espressif`. Allow the downloads to finish. The builder has been tested with v5.5.6, so do not choose a newer version offered by default.
+1. Visit [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the small **Universal Online Installer** near the top. The version-specific **Offline Installers** listed on the same page (currently including v5.5.7) are different downloads. [Espressif says the online installer lets you select from available releases](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html).
+2. Run the online installer. On its ESP-IDF version screen choose **v5.5.6**, then choose **ESP32-S3** support and install the framework and tools under `C:\Espressif`. Allow the downloads to finish. The builder looks for `esp-idf-v5.5.6`; do not accept a newer default version.
 3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) if needed for **Build with my files.cmd**. The ESP-IDF installer also provides a separate Python environment for compilation.
 
 The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and the tools installed under `C:\Espressif`. If you already installed them elsewhere, set `IDF_PATH` to the `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the matching tools root, or set `DSGBALINK_TOOLCHAINS` to a folder containing both `esp-idf-v5.5.6` and `idf-tools`.
@@ -77,4 +77,4 @@ The original ESP32-S3 sender firmware base was developed by **Shinygati** for [G
 
 Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
 
-Version 1.0.0 supports **ESP32-S3**. A future update is planned for **ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6**. Those ports are outside this release and require their own flash images and hardware checks. No date is promised.
+Version 1.0.0 released this **ESP32-S3** builder. The v1.0.1 ZIP includes this S3 builder and a separate, friend-tested **original ESP-32/ESP-32S** builder in its `Original-ESP32/` folder. ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6 remain unreleased local candidates that need hardware tests. No date is promised for those ports.

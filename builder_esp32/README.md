@@ -2,7 +2,7 @@
 
 Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. The release ZIP also has an `ESP32-S3/` folder with its own [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/blob/main/builder/README.md). This `Original-ESP32/` folder builds only for the original chip; S2, C3, C5, and C6 are not included.
 
-The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The `ESP32-S3/` folder has the unchanged builder files from the v1.0.0 ZIP.
+The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The S3 builder code and firmware source in `ESP32-S3/` are unchanged from v1.0.0.
 
 ## What you need
 
@@ -17,8 +17,8 @@ No Station dump, BIOS, selected program, generated firmware, or game ROM is incl
 
 ## Install ESP-IDF on Windows
 
-1. Open [Espressif's ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**.
-2. Run it, choose **ESP-IDF v5.5.6** and the original **ESP32** chip support, and install the framework and tools under `C:\Espressif`. Allow its compiler, CMake, Ninja, and Python build environment to finish installing. This builder was locally compiled with v5.5.6.
+1. Open [Espressif's ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the small **Universal Online Installer** near the top. The version-specific **Offline Installers** listed there (currently including v5.5.7) are different downloads. [Espressif says the online installer lets you select from available releases](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html).
+2. Run the online installer. On its ESP-IDF version screen choose **v5.5.6**, then choose original **ESP32** chip support and install the framework and tools under `C:\Espressif`. Allow its compiler, CMake, Ninja, and Python build environment to finish installing. This builder looks for `esp-idf-v5.5.6` and was locally compiled with that version; a newer default version is not a substitute.
 3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) if needed to open the file picker. This is separate from ESP-IDF's own Python build environment.
 
 The builder automatically checks `C:\Espressif\frameworks\esp-idf-v5.5.6` and tools under `C:\Espressif`. If you already installed ESP-IDF elsewhere, set `IDF_PATH` to its `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the matching tools root. A local bundle containing `esp-idf-v5.5.6` and `idf-tools` can be selected with `DSGBALINK_TOOLCHAINS`.

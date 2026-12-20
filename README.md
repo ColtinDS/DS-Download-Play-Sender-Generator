@@ -15,7 +15,7 @@ Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Downlo
 | ESP32-S3 | `ESP32-S3/`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
 | Original ESP-32/ESP-32S | `Original-ESP32/`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
 
-The `ESP32-S3/` folder contains the same files, byte for byte, as the v1.0.0 S3 ZIP; its builder and firmware are unchanged. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
+The S3 builder code, firmware source, and launchers are unchanged from v1.0.0; its guide now describes the current two-chip release. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
 
 ## Requirements
 
@@ -31,8 +31,8 @@ The `ESP32-S3/` folder contains the same files, byte for byte, as the v1.0.0 S3 
 
 ESP-IDF is Espressif's free software that turns the selected DS program into firmware for your ESP32. You only need to install it; the builder runs the compiler for you. You do not need to write code or install an editor.
 
-1. Open [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**. Choose that small installer rather than an offline package for a different version.
-2. Run the installer and select **ESP-IDF v5.5.6** and support for your board's chip: **ESP32-S3** or the original **ESP32**. Keep its framework and tools under `C:\Espressif` so the builders can find them automatically. Let the installer finish downloading its compiler, CMake, Ninja, and Python build environment. These builders were tested with v5.5.6.
+1. Open [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/). Near the top, download the small **Universal Online Installer**. The page also lists version-specific **Offline Installers** (currently including v5.5.7); those are different downloads. [Espressif says the online installer lets you select from available releases](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html).
+2. Run the online installer. On its ESP-IDF version screen choose **v5.5.6**, then choose support for your board's chip: **ESP32-S3** or the original **ESP32**. Keep its framework and tools under `C:\Espressif` so the builders can find them automatically. Let the installer finish downloading its compiler, CMake, Ninja, and Python build environment. These builders require the `esp-idf-v5.5.6` framework folder and were tested with v5.5.6; a newer default version is not a substitute.
 3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) for the builder's file picker. Its ESP-IDF Python environment is separate from the Python used to start the builder.
 
 If ESP-IDF is already installed elsewhere, the builder can use `IDF_PATH` and `IDF_TOOLS_PATH`, or a toolchain bundle selected with `DSGBALINK_TOOLCHAINS`; see the guide for your chip. Everything compiles on your PC. The first run may fetch a pinned HaxxStation patch source file from [Gericom's dspatch](https://github.com/Gericom/dspatch); the builder checks its hash.
