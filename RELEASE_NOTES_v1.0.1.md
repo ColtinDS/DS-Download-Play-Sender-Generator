@@ -21,6 +21,7 @@ If a board is known to have at least 8 MB or 16 MB of flash, the command line ca
 
 - The original ESP-32 ZIP is derived from the exact local test candidate identified by the owner. Its chip target, transfer code, firmware source, and 4 MB file-picker path are preserved. The package removes the unrelated, untested chip sources and replaces local test labeling with release documentation.
 - The S3 ZIP is byte for byte identical to the v1.0.0 release asset. Its SHA-256 is `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`.
+- The original ESP-32 v1.0.1 ZIP contains the chip-specific source and guide. Its SHA-256 is `8e59a5aca6a05fa4cc639024175b6c6aa59cde37695b7819a4a8eaf13b7b17d2`.
 - A local 4 MB layout linker probe with a synthetic 3 MiB embedded asset produced a 3,896,272-byte app inside a 4,128,768-byte app partition. This compile/link probe was not a DS hardware test of that asset.
 - A successful transfer does not guarantee that every DS program starts through Download Play. The owner observed Flappy Bird DS black-screening, FallingBird DS working, and Aperture Science DS white-screening in S3 tests; those program results have not been confirmed on the original ESP-32.
 - S2, C3, C5, and C6 remain local test candidates and are **not** included in this release.
