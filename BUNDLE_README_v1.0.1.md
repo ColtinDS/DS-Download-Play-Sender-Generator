@@ -1,0 +1,14 @@
+# DS Download Play Sender Generator 1.0.1
+
+This ZIP contains **both released builders**. Open the folder that matches the chip printed on your ESP32 board:
+
+| Board chip | Open this folder | File-picker `.nds` limit |
+| --- | --- | --- |
+| ESP32-S3 | `ESP32-S3/` | Up to 4 MiB on a board with at least 8 MB flash |
+| Original ESP-32/ESP-32S | `Original-ESP32/` | Up to 2 MiB with the automatic 4 MB layout |
+
+Inside that folder, read its `README.md`, then double-click **Build with my files.cmd**. The builders need your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`; none are included. Install Python 3 for Windows and ESP-IDF 5.5.6 with support for your board's chip. Each builder keeps its files and build output in its own folder.
+
+The original ESP-32 builder has an advanced command-line option for a board known to have 8 MB or 16 MB flash. Its `.nds` limit is then **3 MiB**, not 4 MiB. This larger-layout option has only been linked locally. The owner's friend hardware-tested the original ESP-32 **4 MB file-picker path**. The owner hardware-tested the S3 builder. A selected program may still fail after transfer if it needs files or a loader that DS Download Play does not provide.
+
+The `ESP32-S3/` files are copied byte for byte from the v1.0.0 release ZIP. The two builders produce different firmware; flash only the image built for your board chip at [address `0x0`](https://esptool.spacehuhn.com/). The [main project guide](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3) explains setup, known program limits, credits, and recovery steps.

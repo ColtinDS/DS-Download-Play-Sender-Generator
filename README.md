@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator for ESP32-S3 and original ESP-32
 
-Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP-32S**. Version **1.0.1** adds a separate original ESP-32 builder beside the existing S3 builder. Each accepts your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`, then creates a firmware image for [flashing at address `0x0`](https://esptool.spacehuhn.com/). Use the ZIP that matches the chip on your board.
+Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP-32S**. Version **1.0.1** has one ZIP containing a separate builder folder for each chip. Each accepts your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`, then creates a firmware image for [flashing at address `0x0`](https://esptool.spacehuhn.com/). Use the folder that matches the chip on your board.
 
 The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
@@ -8,14 +8,14 @@ The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA 
 
 ## Download
 
-Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/releases/tag/v1.0.1). It has two separate ZIPs:
+Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`. After extraction, choose one of its two builder folders:
 
-| Board chip | ZIP and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
+| Board chip | Folder and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
 | --- | --- | --- | --- |
-| ESP32-S3 | The unchanged `DS-Download-Play-Sender-Generator-ESP-32S3-v1.0.0.zip`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
-| Original ESP-32/ESP-32S | `DS-Download-Play-Sender-Generator-Original-ESP-32S-v1.0.1.zip`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
+| ESP32-S3 | `ESP32-S3/`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
+| Original ESP-32/ESP-32S | `Original-ESP32/`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
 
-Both ZIPs are assets of the same v1.0.1 release. The S3 ZIP is copied byte for byte from v1.0.0; its builder and firmware are unchanged. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
+The `ESP32-S3/` folder contains the same files, byte for byte, as the v1.0.0 S3 ZIP; its builder and firmware are unchanged. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
 
 ## Requirements
 
@@ -39,8 +39,8 @@ If ESP-IDF is already installed elsewhere, the builder can use `IDF_PATH` and `I
 
 ## Quick start
 
-1. Download the ZIP for your board chip from v1.0.1 and extract the whole ZIP. Keep its files and subfolders together.
-2. Double-click **Build with my files.cmd** in the extracted folder.
+1. Download the single v1.0.1 ZIP and extract the whole ZIP. Open `ESP32-S3` or `Original-ESP32` according to your board chip; keep each folder's files and subfolders together.
+2. Double-click **Build with my files.cmd** inside that chip's folder.
 3. Choose the USA Station dump, BIOS, and program `.nds` when prompted.
 4. Choose a new output `.bin` file and wait for the build result. The first full compile can take several minutes.
 5. [Flash that `.bin` to the matching chip at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local flashing tool. If your S3 board has two USB-C ports, connect to the one labeled **COM** for flashing, then select its serial/COM port. After flashing and resetting that board, either USB-C port can power it.

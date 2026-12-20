@@ -1,8 +1,8 @@
 # DS Download Play Sender Generator for original ESP-32 / ESP-32S
 
-Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. This ZIP does not build for the ESP32-S3, S2, C3, C5, or C6; use the separate [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/blob/main/builder/README.md) for S3.
+Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. The release ZIP also has an `ESP32-S3/` folder with its own [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/blob/main/builder/README.md). This `Original-ESP32/` folder builds only for the original chip; S2, C3, C5, and C6 are not included.
 
-The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The ESP32-S3 builder and its v1.0.0 ZIP are unchanged.
+The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The `ESP32-S3/` folder has the unchanged builder files from the v1.0.0 ZIP.
 
 ## What you need
 
@@ -25,7 +25,7 @@ The builder automatically checks `C:\Espressif\frameworks\esp-idf-v5.5.6` and to
 
 ## Build with the file picker
 
-1. Extract the entire original ESP-32 ZIP anywhere on your Windows PC. Keep its subfolders together.
+1. Extract the entire v1.0.1 ZIP anywhere on your Windows PC, then open `Original-ESP32/`. Keep its subfolders together.
 2. Double-click **Build with my files.cmd**. It goes directly to your files: there is **no chip or flash-size question** and no board scan. It always builds a 4 MB flash layout for the original ESP-32.
 3. Choose your USA Download Station `.nds`, your GBA BIOS, and the `.nds` program to send. If the program exceeds 2 MiB, the builder explains the limit before asking for an output path.
 4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.

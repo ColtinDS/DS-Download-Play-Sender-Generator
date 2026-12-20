@@ -3,7 +3,7 @@
 ## 1.0.1
 
 - Added a separate builder and source tree for the original ESP-32/ESP-32S. The owner's friend confirmed the original chip's automatic 4 MB file-picker path works on DS hardware.
-- Kept the ESP32-S3 v1.0.0 builder ZIP unchanged and included it beside the new original ESP-32 ZIP in the 1.0.1 release.
+- Packaged both builders in one v1.0.1 ZIP, in separate chip folders. Every S3 builder file remains byte for byte the same as in the v1.0.0 ZIP.
 - The original ESP-32 file picker uses a 4 MB layout without asking for flash size or scanning the board; it accepts `.nds` inputs up to 2 MiB. Its command line retains explicit 8 MB and 16 MB layouts for boards known to have that capacity, with a 3 MiB input limit. The larger layouts have been linked locally but have not been hardware tested.
 - Updated the README, chip-specific guide, and release notes to distinguish hardware-tested paths from local compile and linker probes. ESP32-S2, C3, C5, and C6 remain unreleased pending hardware tests.
 
