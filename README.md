@@ -4,11 +4,11 @@ Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP
 
 The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
-The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The owner's friend confirmed that the [original ESP-32 test builder](builder_esp32/README.md) works on original ESP-32 hardware using its **automatic 4 MB file-picker path**. The current 1.0.1 source adds input-error handling and clearer sender labels after those tests; the transfer and timing logic is unchanged, and the refreshed source has only been compiled locally. The exact `.nds` used in the friend's test was not recorded; the 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions still need hardware tests and are not included in this release. A successful compile does not establish that every `.nds` will boot on DS hardware.
+The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The owner's friend has now hardware-tested the current [original ESP-32 builder](builder_esp32/README.md) using its **automatic 4 MB file-picker path**. The 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions are not included in this release. Program compatibility varies by `.nds`.
 
 ## Download
 
-Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`. After extraction, choose one of its two builder folders:
+Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`. After extraction, choose one of its two builder folders:
 
 | Board chip | Folder and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
 | --- | --- | --- | --- |

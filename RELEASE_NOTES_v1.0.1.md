@@ -1,12 +1,12 @@
 # DS Download Play Sender Generator 1.0.1
 
-Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The owner's friend confirmed that the original chip's **automatic 4 MB file-picker path works on DS hardware** using the local test ZIP (SHA-256 `4279e9c5066de4e25e65eaee5e47b071c22e7267f8ee7d659a9ea197dee6759a`) that this release is based on. The exact `.nds` used was not recorded. The current source adds input-error handling and clearer labels after the hardware tests; the transfer and timing logic is unchanged. The refreshed source has been compiled locally, not hardware retested.
+Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The owner's friend has now hardware-tested the current builder's **automatic 4 MB file-picker path**. The owner hardware-tested the ESP32-S3 builder. The larger original ESP-32 command-line layouts have only been linked locally.
 
 ## One ZIP with both builders
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `40e7fe07b7fc3e1269853ae7694b0c7952a1cfa687feee6829d40f5b83f71f14`.
+ZIP SHA-256: `4a272c5fad460cbe00c913e563de3077a461c0c1586d1d0ea9f4f04e13e8a46b`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
