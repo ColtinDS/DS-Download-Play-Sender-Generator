@@ -2,10 +2,10 @@
 *.nds
 *.bin
 assets.json
-builder/build/
-builder/out/
-builder/firmware/main/assets.bin
-builder/toolchains/
+builder_s3/build/
+builder_s3/out/
+builder_s3/firmware/main/assets.bin
+builder_s3/toolchains/
 builder_esp32/build/
 builder_esp32/out/
 builder_esp32/firmware_esp32/main/assets.bin
