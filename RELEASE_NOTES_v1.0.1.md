@@ -4,7 +4,7 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 ## One ZIP with both builders
 
-Download the single release asset, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`, and extract it. Its folders are:
+Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
 ZIP SHA-256: `82c6478df905ce9edac416b8ec4877e417a667989f2cbf402d7ce05eaf2e76f6`.
 

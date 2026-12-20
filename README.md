@@ -8,7 +8,7 @@ The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA 
 
 ## Download
 
-Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-ESP32-S3-and-Original-ESP32-v1.0.1.zip`. After extraction, choose one of its two builder folders:
+Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-v1.0.1.zip`. After extraction, choose one of its two builder folders:
 
 | Board chip | Folder and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
 | --- | --- | --- | --- |
