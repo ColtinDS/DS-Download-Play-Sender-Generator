@@ -1,4 +1,4 @@
-# DS Download Play Sender Generator for ESP32-S3 and original ESP-32
+# DS Download Play Sender Generator
 
 Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP-32S**. Version **1.0.1** has one ZIP containing a separate builder folder for each chip. Each accepts your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`, then creates a firmware image for [flashing at address `0x0`](https://esptool.spacehuhn.com/). Use the folder that matches the chip on your board.
 
