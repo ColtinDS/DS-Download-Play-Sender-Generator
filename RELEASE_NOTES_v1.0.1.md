@@ -1,17 +1,17 @@
 # DS Download Play Sender Generator 1.0.1
 
-Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The owner's friend has now hardware-tested the current builder's **automatic 4 MB file-picker path**. The owner hardware-tested the ESP32-S3 builder. The larger original ESP-32 command-line layouts have only been linked locally.
+Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The current builder's **automatic 4 MB file-picker path** and the ESP32-S3 builder have both been hardware-tested. The larger original ESP-32 command-line layouts have only been linked locally.
 
 ## One ZIP with both builders
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `82c6478df905ce9edac416b8ec4877e417a667989f2cbf402d7ce05eaf2e76f6`.
+ZIP SHA-256: `f66155fe91f0494ddd4e4b34baddaa5a2a9e06fea177bc36ff727ba37ad1e409`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
 | ESP32-S3 | `ESP32-S3/` | Up to 4 MiB | Hardware-tested by owner; updated input errors, labels, and guide |
-| Original ESP-32/ESP-32S | `Original-ESP32/` | 2 MiB in the file picker; 3 MiB with an advanced 8 MB or 16 MB command-line layout | Separate builder; friend-tested with its automatic 4 MB file picker |
+| Original ESP-32/ESP-32S | `Original-ESP32/` | 2 MiB in the file picker; 3 MiB with an advanced 8 MB or 16 MB command-line layout | Separate builder; hardware-tested with its automatic 4 MB file picker |
 
 Each folder contains its own source, guide, and Windows launchers. Open the folder matching the chip on your board and run **Build with my files.cmd** there. The ZIP contains no DS Download Station dump, GBA BIOS, selected `.nds`, generated firmware, or cartridge data. The [main README](README.md) links the [S3 guide](builder/README.md) and [original ESP-32 guide](builder_esp32/README.md).
 
@@ -19,7 +19,7 @@ Each folder contains its own source, guide, and Windows launchers. Open the fold
 
 Install [Python 3 for Windows](https://www.python.org/downloads/windows/) and [ESP-IDF v5.5.6](https://dl.espressif.com/dl/esp-idf/) with original **ESP32** chip support. On Espressif's download page choose the small **Universal Online Installer**, then select **v5.5.6** inside it; the version-specific offline downloads are different installers. Extract the release ZIP anywhere on your Windows PC, open `Original-ESP32/`, then double-click **Build with my files.cmd**. Select your own USA DS Download Station Volume 1 `.nds`, 16 KiB GBA BIOS, and program `.nds`. The file picker asks for no chip or flash-size selection and does not scan the board. It uses a **4 MB layout** and accepts programs up to **2 MiB (2,097,152 bytes)**. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32 board.
 
-If a board is known to have at least 8 MB or 16 MB of flash, the command line can explicitly select that layout and accept an original ESP-32 `.nds` up to **3 MiB (3,145,728 bytes)**. That larger-layout path linked locally but has not been confirmed in the friend's hardware test. A 4 MiB synthetic input overflowed the original ESP-32 firmware's fixed read-only flash linker region, so more board flash does not raise the 3 MiB program limit.
+If a board is known to have at least 8 MB or 16 MB of flash, the command line can explicitly select that layout and accept an original ESP-32 `.nds` up to **3 MiB (3,145,728 bytes)**. That larger-layout path has been linked locally but has not been hardware-tested. A 4 MiB synthetic input overflowed the original ESP-32 firmware's fixed read-only flash linker region, so more board flash does not raise the 3 MiB program limit.
 
 ## Verification and limits
 

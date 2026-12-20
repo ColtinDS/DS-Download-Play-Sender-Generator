@@ -2,7 +2,7 @@
 
 Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. The release ZIP also has an `ESP32-S3/` folder with its own [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/blob/main/builder/README.md). This `Original-ESP32/` folder builds only for the original chip; S2, C3, C5, and C6 are not included.
 
-The project owner's friend has now hardware-tested the current original ESP-32 builder using the **automatic 4 MB file-picker path**. The advanced 8 MB and 16 MB command-line layouts have only been linked locally. Program compatibility varies by `.nds`.
+The current original ESP-32 builder has been hardware-tested using the **automatic 4 MB file-picker path**. The advanced 8 MB and 16 MB command-line layouts have only been linked locally. Program compatibility varies by `.nds`.
 
 ## What you need
 
@@ -37,7 +37,7 @@ The result shows the image size, SHA-256, and whether a reserved BIOS slot was f
 
 [Flash the generated `.bin` to the original ESP-32 chip at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local ESP flashing tool. Power the board, open **DS Download Play** on the DS, select HaxxStation, then choose the program from its menu. A program's own startup, storage, and hardware requirements still apply after transfer.
 
-The S3 owner has observed occasional connection and transfer stalls: HaxxStation may not connect to the sender Wi-Fi, the connection may rarely drop inside HaxxStation, or Download Play progress may stop for more than 15 seconds. If something similar happens with the original ESP-32, restart the ESP-32 and reset the DS before retrying. This is a recovery step, not a claim that those quirks were observed in the friend's original ESP-32 test.
+Occasional connection and transfer stalls have been observed with the S3 builder: HaxxStation may not connect to the sender Wi-Fi, the connection may rarely drop inside HaxxStation, or Download Play progress may stop for more than 15 seconds. If something similar happens with the original ESP-32, restart the ESP-32 and reset the DS before retrying. These quirks have not been specifically observed in the original ESP-32 hardware test.
 
 ## Program size and advanced command line
 

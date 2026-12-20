@@ -77,4 +77,4 @@ The original ESP32-S3 sender firmware base was developed by **Shinygati** for [G
 
 Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
 
-Version 1.0.0 released this **ESP32-S3** builder. The v1.0.1 ZIP includes this S3 builder and a separate, friend-tested **original ESP-32/ESP-32S** builder in its `Original-ESP32/` folder. ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6 remain unreleased local candidates that need hardware tests. No date is promised for those ports.
+Version 1.0.0 released this **ESP32-S3** builder. The v1.0.1 ZIP includes this S3 builder and a separately hardware-tested **original ESP-32/ESP-32S** builder in its `Original-ESP32/` folder. ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6 remain unreleased local candidates that need hardware tests. No date is promised for those ports.
