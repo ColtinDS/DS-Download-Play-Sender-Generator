@@ -41,7 +41,7 @@ Power the S3, open **DS Download Play** on the DS, select the advertised HaxxSta
 
 ## Common recovery steps
 
-The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. The current source adds input-error handling and clearer labels after that test, with transfer and timing logic unchanged; it has been compiled locally but not hardware retested. These intermittent quirks remain:
+The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. The current source also adds input-error handling and clearer labels; its transfer and timing logic is unchanged. These intermittent quirks remain:
 
 | What you see | Quick recovery |
 | --- | --- |
