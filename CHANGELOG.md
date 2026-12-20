@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Added a separate builder and source tree for the original ESP-32/ESP-32S. The owner's friend confirmed the original chip's automatic 4 MB file-picker path works on DS hardware.
+- Kept the ESP32-S3 v1.0.0 builder ZIP unchanged and included it beside the new original ESP-32 ZIP in the 1.0.1 release.
+- The original ESP-32 file picker uses a 4 MB layout without asking for flash size or scanning the board; it accepts `.nds` inputs up to 2 MiB. Its command line retains explicit 8 MB and 16 MB layouts for boards known to have that capacity, with a 3 MiB input limit. The larger layouts have been linked locally but have not been hardware tested.
+- Updated the README, chip-specific guide, and release notes to distinguish hardware-tested paths from local compile and linker probes. ESP32-S2, C3, C5, and C6 remain unreleased pending hardware tests.
+
 ## 1.0.0
 
 - First ESP32-S3 Download Play sender generator release.
@@ -7,4 +14,4 @@
 - Rebuilds HaxxStation assets and links an ESP32-S3 image locally, with an 8 MB flash layout by default.
 - Documents the owner's successful hardware test and the normal reset steps for intermittent Wi-Fi association and Download Play stalls.
 - Clarifies that the hardware test used the USA Download Station dump and credits Shinygati's 1.2.2 sender base, the HaxxStation exploit authors, and FIX94's framing reference.
-- Plans a future update for ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6.
+- Planned future chip additions; original ESP-32 support arrived in 1.0.1.

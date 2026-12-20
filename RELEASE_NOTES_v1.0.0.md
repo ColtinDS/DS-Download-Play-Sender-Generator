@@ -12,21 +12,21 @@ This is the first release of the standalone ESP32-S3 Download Play sender genera
 
 The ZIP contains **no** Download Station dump, BIOS, selected `.nds`, generated firmware, or cached HaxxStation source. The first build can fetch the pinned HaxxStation source and verifies its hash. All compilation happens on the user's PC.
 
-**ZIP SHA-256:** `98db64c4d1d9a51153314bba0e1b5121ef27184f8e8818fead063567f1d8611d`
+**ZIP SHA-256:** `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`
 
 ## Use and recovery
 
-Extract the ZIP, install Python 3 and ESP-IDF 5.5.6 locally, run **Build with my files.cmd**, then [flash the generated ESP32-S3 `.bin` at address **`0x0`**](https://esptool.spacehuhn.com/) using the board's correct serial/COM port. Follow the detailed README inside the ZIP for requirements and input checks.
+Extract the ZIP. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) and use [Espressif's Windows installer](https://dl.espressif.com/dl/esp-idf/) to install **ESP-IDF v5.5.6** with **ESP32-S3** support under `C:\Espressif`. ESP-IDF supplies the compiler; the builder runs it for you. Then run **Build with my files.cmd** and [flash the generated ESP32-S3 `.bin` at address **`0x0`**](https://esptool.spacehuhn.com/) using the board's correct serial/COM port. The README inside the ZIP has step-by-step setup and input checks.
 
 The builder can be extracted anywhere on your PC. It temporarily maps the discovered local toolchain to an available drive letter while compiling, then removes that mapping.
 
-The owner observed two intermittent quirks. If HaxxStation opens without connecting to the sender Wi-Fi, normally restart the ESP32-S3 and reset the DS, then retry. If the DS Download Play progress does not advance for **more than 15 seconds**, normally reset both the DS and ESP32-S3 before trying again.
+The owner observed intermittent connection and transfer quirks. If HaxxStation opens without connecting to the sender Wi-Fi, normally restart the ESP32-S3 and reset the DS, then retry. If the connection rarely drops while inside HaxxStation, restart the ESP32-S3 and reset the DS, then reopen DS Download Play. If the DS Download Play progress does not advance for **more than 15 seconds**, normally reset both the DS and ESP32-S3 before trying again.
 
-**Known compatibility limit:** Some programs finish transferring and show the final Nintendo logo but then black-screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) is one example: its NitroFS assets were packed intact, and a likely cause is the filesystem support it expects from a loader. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The 4 MiB input limit does not guarantee that every program can start after transfer.
+**Known compatibility limit:** [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) transferred but black-screened after the final Nintendo logo; **FallingBird DS worked** in the owner's S3 hardware test. **Aperture Science DS** began booting but then white-screened. [Its installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) require NitroFS and an `asds` folder beside the `.nds` on a flashcart. Missing file access through Download Play is a plausible cause, but the screen alone does not identify the exact failing call. The 4 MiB input limit does not guarantee program compatibility.
 
 ## Planned update
 
-A future release is planned to add sender builds for **ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6**. Those chips are not included in 1.0.0. Each needs its own image and hardware verification; no release date is promised.
+The v1.0.0 release includes only ESP32-S3. Version 1.0.1 later added a separate original ESP-32/ESP-32S builder after a hardware test. ESP32-S2, C3, C5, and C6 still need their own hardware verification before release.
 
 ## Credits
 
