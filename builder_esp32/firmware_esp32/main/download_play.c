@@ -154,7 +154,7 @@ static void build_snippets(void)
     utf16(advertisement + 0x222, "DSPlayGBA", 10);
     advertisement[0x236] = 2;
     utf16(advertisement + 0x238, "HaxxStation", 48);
-    utf16(advertisement + 0x298, "GBARunner3 cartridge boot", 96);
+    utf16(advertisement + 0x298, "Selected DS homebrew", 96);
     for (unsigned i = 0; i < 10; ++i) {
         uint8_t *p = snippets[i];
         memset(p, 0, 136);

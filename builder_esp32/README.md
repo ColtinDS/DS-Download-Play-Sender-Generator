@@ -2,7 +2,7 @@
 
 Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. The release ZIP also has an `ESP32-S3/` folder with its own [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/blob/main/builder/README.md). This `Original-ESP32/` folder builds only for the original chip; S2, C3, C5, and C6 are not included.
 
-The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The S3 builder code and firmware source in `ESP32-S3/` are unchanged from v1.0.0.
+The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The current source adds input-error handling and clearer labels after that test; transfer and timing logic is unchanged, and the refreshed source has been compiled locally but not hardware retested.
 
 ## What you need
 
@@ -31,7 +31,7 @@ The builder automatically checks `C:\Espressif\frameworks\esp-idf-v5.5.6` and to
 4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.
 5. Wait for **Build complete**. The first compile can take several minutes. If it fails, the log is in `build\last-build.log`.
 
-The result shows the image size, SHA-256, and whether a reserved BIOS slot was filled. A completed build is a linked and merged firmware image; each selected program still needs a DS hardware test.
+The result shows the image size, SHA-256, and whether a reserved BIOS slot was filled. Invalid program metadata produces an error instead of leaving the build window waiting. A completed build is a linked and merged firmware image; each selected program still needs a DS hardware test.
 
 ## Flash and use
 

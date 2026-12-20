@@ -4,7 +4,7 @@ Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP
 
 The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
-The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The owner's friend confirmed that the [original ESP-32 test builder](builder_esp32/README.md) works on original ESP-32 hardware using its **automatic 4 MB file-picker path**. The exact `.nds` used in that test was not recorded; the 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions still need hardware tests and are not included in this release. A successful compile does not establish that every `.nds` will boot on DS hardware.
+The project owner tested the S3 builder on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The owner's friend confirmed that the [original ESP-32 test builder](builder_esp32/README.md) works on original ESP-32 hardware using its **automatic 4 MB file-picker path**. The current 1.0.1 source adds input-error handling and clearer sender labels after those tests; the transfer and timing logic is unchanged, and the refreshed source has only been compiled locally. The exact `.nds` used in the friend's test was not recorded; the 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions still need hardware tests and are not included in this release. A successful compile does not establish that every `.nds` will boot on DS hardware.
 
 ## Download
 
@@ -15,7 +15,7 @@ Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Downlo
 | ESP32-S3 | `ESP32-S3/`; [S3 guide](builder/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
 | Original ESP-32/ESP-32S | `Original-ESP32/`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
 
-The S3 builder code, firmware source, and launchers are unchanged from v1.0.0; its guide now describes the current two-chip release. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
+The S3 transfer and timing logic is unchanged from v1.0.0; its current source reports malformed inputs and labels the selected program more clearly. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder/) and [original ESP-32 source](builder_esp32/) in this repository.
 
 ## Requirements
 

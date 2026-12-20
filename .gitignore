@@ -6,6 +6,10 @@ builder/build/
 builder/out/
 builder/firmware/main/assets.bin
 builder/toolchains/
+builder_esp32/build/
+builder_esp32/out/
+builder_esp32/firmware_esp32/main/assets.bin
+builder_esp32/toolchains/
 dist/
 __pycache__/
 *.pyc

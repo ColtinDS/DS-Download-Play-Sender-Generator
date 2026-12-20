@@ -1,8 +1,8 @@
-"""Pack the files the ESP32-S3 sender serves into main/assets.bin.
+"""Pack the files the original ESP32 sender serves into main/assets.bin.
 
 From the sender .nds (made by tools/make_sender.py) this takes the HaxxStation
-client, the Download Station menu, the GBARunner3 runner and the icon. build.py
-runs it; the output holds Nintendo and GBARunner3 binaries, so it is not
+client, the Download Station menu, the selected DS program and the icon. build.py
+runs it; the output holds Nintendo and selected program binaries, so it is not
 committed.
 """
 from pathlib import Path

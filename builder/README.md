@@ -31,7 +31,7 @@ The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and
 4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.
 5. Wait for **Build complete**. A full first compile can take several minutes. The window stays open and the log is written to `build\last-build.log`.
 
-The result dialog shows the image size, SHA-256, and whether a BIOS slot was filled. A completed build is a linked and merged firmware image; it has not been tested on your DS simply because compilation succeeded.
+The result dialog shows the image size, SHA-256, and whether a BIOS slot was filled. Invalid program metadata now produces an error instead of leaving the build window waiting. A completed build is a linked and merged firmware image; it has not been tested on your DS simply because compilation succeeded.
 
 ## Flash and use
 
@@ -41,7 +41,7 @@ Power the S3, open **DS Download Play** on the DS, select the advertised HaxxSta
 
 ## Common recovery steps
 
-The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. These intermittent quirks remain:
+The project owner hardware-tested this generator **using a USA DS Download Station Volume 1 dump** and reported successful transfers. The current source adds input-error handling and clearer labels after that test, with transfer and timing logic unchanged; it has been compiled locally but not hardware retested. These intermittent quirks remain:
 
 | What you see | Quick recovery |
 | --- | --- |
