@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator for original ESP-32 / ESP-32S
 
-Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. This ZIP does not build for the ESP32-S3, S2, C3, C5, or C6; use the separate [S3 builder](../builder/README.md) for S3.
+Version **1.0.1** adds a separate builder for the original ESP-32 family chip (`esp32`). It uses your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a DS `.nds` to create a merged sender firmware image. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an original ESP-32/ESP-32S board. This ZIP does not build for the ESP32-S3, S2, C3, C5, or C6; use the separate [S3 builder](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3/blob/main/builder/README.md) for S3.
 
 The project owner's friend reported that the original ESP-32 **local test ZIP used for this release worked on real hardware using the automatic 4 MB file-picker path**. The exact program used in that test was not recorded, so the report does not establish that every `.nds` or the advanced larger-layout options work on hardware. The ESP32-S3 builder and its v1.0.0 ZIP are unchanged.
 
@@ -55,7 +55,7 @@ If you know your original ESP-32 board has **at least 8 MB of flash**, the comma
 
 The BIOS is validated because it is one of the requested inputs. A generic `.nds` has no standard GBA BIOS location. If the selected program contains the exact reserved 16 KiB BIOS slot used by the GBARunner source template, the builder fills it and reports **BIOS embedded: yes**. Otherwise it leaves the `.nds` unchanged and reports **BIOS embedded: no**. It does not guess a location or patch unrelated program bytes.
 
-The owner observed that Flappy Bird DS transferred on S3 but black-screened after the final Nintendo logo; FallingBird DS worked on S3. Aperture Science DS began booting on S3 but then white-screened. See the [main README's compatibility discussion](../README.md#known-program-compatibility-limit). Those program-specific results have not been confirmed on the original ESP-32. An input-size check does not guarantee program compatibility.
+The owner observed that Flappy Bird DS transferred on S3 but black-screened after the final Nintendo logo; FallingBird DS worked on S3. Aperture Science DS began booting on S3 but then white-screened. See the [main README's compatibility discussion](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator-ESP-32S3#known-program-compatibility-limit). Those program-specific results have not been confirmed on the original ESP-32. An input-size check does not guarantee program compatibility.
 
 ## Credits
 
