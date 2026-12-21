@@ -47,7 +47,7 @@ def nds_limit(chip, flash_size):
     return CHIP_MAX_NDS[chip]
 
 
-def check_nds(data, chip=DEFAULT_CHIP, flash_size=DEFAULT_FLASH_SIZE):
+def check_nds(data, chip="esp32s3", flash_size="8MB"):
     maximum = nds_limit(chip, flash_size)
     if not 0x160 <= len(data) <= maximum:
         if chip == "esp32" and flash_size == "4MB" and len(data) > maximum:
@@ -127,8 +127,7 @@ def run_logged(command, env, log):
         raise RuntimeError(f"Build command failed ({result.returncode}). Log: {log}\n{tail}")
 
 
-def build(station_path, bios_path, nds_path, output,
-          flash_size=DEFAULT_FLASH_SIZE, chip=DEFAULT_CHIP):
+def build(station_path, bios_path, nds_path, output, flash_size="8MB", chip="esp32s3"):
     if flash_size not in FLASH_SIZES:
         raise ValueError("Flash size must be 4MB, 8MB, or 16MB.")
     if chip not in CHIPS:

@@ -31,11 +31,11 @@ The builder automatically checks `C:\Espressif\frameworks\esp-idf-v5.5.6` and to
 4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.
 5. Wait for **Build complete**. The first compile can take several minutes. If it fails, the log is in `build\last-build.log`.
 
-The result shows the image size, SHA-256, and whether a reserved BIOS slot was filled. Invalid program metadata produces an error instead of leaving the build window waiting. A completed build is a linked and merged firmware image; each selected program still needs a DS hardware test.
+The result shows the image size, SHA-256, and whether a reserved BIOS slot was filled. A completed build is a linked and merged firmware image; each selected program still needs a DS hardware test.
 
 ## Flash and use
 
-[Flash the generated `.bin` to the original ESP-32 chip at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local ESP flashing tool. Power the board, open **DS Download Play** on the DS, select HaxxStation, then choose the program from its menu. A program's own startup, storage, and hardware requirements still apply after transfer.
+[Flash the generated `.bin` to the original ESP-32 chip at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local ESP flashing tool. Power the board, open **DS Download Play** on the DS, select HaxxStation, then choose the program from its menu. The sender's DS advertisement may show the legacy description **GBARunner3 cartridge boot**; it still sends the `.nds` selected during the build. A program's own startup, storage, and hardware requirements still apply after transfer.
 
 Occasional connection and transfer stalls have been observed with the S3 builder: HaxxStation may not connect to the sender Wi-Fi, the connection may rarely drop inside HaxxStation, or Download Play progress may stop for more than 15 seconds. If something similar happens with the original ESP-32, restart the ESP-32 and reset the DS before retrying. These quirks have not been specifically observed in the original ESP-32 hardware test.
 

@@ -1,5 +1,5 @@
 // DSPlayGBA ESP32 sender: hosts DS Download Play over raw 802.11 frames
-// and distributes a HaxxStation Download Station build carrying the selected program.
+// and distributes a HaxxStation Download Station build carrying GBARunner3.
 // Radio setup and frame I/O live here; the protocol is in download_play.c.
 #include <stdatomic.h>
 #include <stdio.h>
@@ -295,7 +295,7 @@ static bool load_assets(dlp_assets_t *assets)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "DSPlayGBA ESP32 sender; IDF=%s reset_reason=%d",
+    ESP_LOGI(TAG, "DSPlayGBA ESP32-S3 sender; IDF=%s reset_reason=%d",
              esp_get_idf_version(), esp_reset_reason());
     esp_err_t nvs_result = nvs_flash_init();
     if (nvs_result == ESP_ERR_NVS_NO_FREE_PAGES || nvs_result == ESP_ERR_NVS_NEW_VERSION_FOUND) {
@@ -326,7 +326,7 @@ void app_main(void)
         ESP_LOGE(TAG, "Invalid embedded distribution assets");
         return;
     }
-    ESP_LOGI(TAG, "Assets OK: client=%u menu=%u program=%u bytes; host=" MACSTR " stream=%04x",
+    ESP_LOGI(TAG, "Assets OK: client=%u menu=%u GBARunner3=%u bytes; host=" MACSTR " stream=%04x",
              (unsigned)assets.station_length, (unsigned)assets.menu_length,
              (unsigned)assets.game_length, MAC2STR(host_mac), stream);
     wifi_config_t config = {0};
@@ -355,7 +355,7 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_wifi_set_promiscuous_rx_cb(receive));
     ESP_ERROR_CHECK(esp_wifi_set_promiscuous(true));
     ESP_LOGI(TAG, "Radio ready: channel 1, 2 Mbps short-preamble raw TX");
-    ESP_LOGI(TAG, "Open DS Download Play, then select HaxxStation and the selected program");
+    ESP_LOGI(TAG, "Open DS Download Play, then select HaxxStation and GBARunner3");
     int previous_state = -1;
     int64_t report_at = 0;
     for (;;) {

@@ -6,7 +6,7 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `6eb392c5419ddfe606f656d4a35e280c39cc6bb6bc49a186ff760f702dd9bcff`.
+ZIP SHA-256: `a8c39f21fdda301ba1d7a89782f081535e7e3cbb5ef1a1237a6dcfeb489383b5`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ If a board is known to have at least 8 MB or 16 MB of flash, the command line ca
 
 ## Verification and limits
 
-- The `Original-ESP32/` folder is derived from the exact local test candidate identified by the owner. Its chip target, 4 MB layout, transfer logic, and timing are preserved. The refreshed package reports malformed inputs clearly, corrects diagnostic labels and direct-call defaults, and excludes unrelated chip sources.
+- The `Original-ESP32/` folder uses the local test candidate identified by the owner. Its chip target, 4 MB layout, transfer logic, and timing are preserved. The release package excludes unrelated chip sources.
 - The S3 transfer and timing logic in `ESP32-S3/` remains unchanged from v1.0.0. The refreshed package reports malformed inputs clearly and updates its diagnostic labels and guide. The original v1.0.0 ZIP SHA-256 is `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`.
 - A local 4 MB layout linker probe with a synthetic 3 MiB embedded asset produced a 3,896,272-byte app inside a 4,128,768-byte app partition. This compile/link probe was not a DS hardware test of that asset.
 - A successful transfer does not guarantee that every DS program starts through Download Play. The owner observed Flappy Bird DS black-screening, FallingBird DS working, and Aperture Science DS white-screening in S3 tests.

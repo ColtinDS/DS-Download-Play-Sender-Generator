@@ -85,8 +85,8 @@ def main():
         try:
             results.put((True, build(Path(station), Path(bios), Path(nds),
                                      Path(output), flash_size, chip)))
-        except Exception as error:
-            results.put((False, f"{type(error).__name__}: {error}"))
+        except (OSError, ValueError, RuntimeError) as error:
+            results.put((False, str(error)))
 
     def poll():
         if results.empty():
