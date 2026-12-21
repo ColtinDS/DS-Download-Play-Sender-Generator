@@ -4,7 +4,7 @@ Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP
 
 The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
 
-The S3 builder was tested on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The current [original ESP-32 builder](builder_esp32/README.md) has also been hardware-tested using its **automatic 4 MB file-picker path**. The 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions are not included in this release. Program compatibility varies by `.nds`.
+The S3 builder was tested on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The current [original ESP-32 builder](builder_esp32/README.md) has also been hardware-tested using its **automatic 4 MB file-picker path**; a FallingBird image built from the v1.0.1 release was confirmed working on an original ESP32/ESP32S. The 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions are not included in this release. Program compatibility varies by `.nds`.
 
 ## Download
 

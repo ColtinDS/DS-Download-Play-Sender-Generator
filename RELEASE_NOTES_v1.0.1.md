@@ -1,12 +1,12 @@
 # DS Download Play Sender Generator 1.0.1
 
-Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The current builder's **automatic 4 MB file-picker path** and the ESP32-S3 builder have both been hardware-tested. The larger original ESP-32 command-line layouts have only been linked locally.
+Version **1.0.1** adds a separate Download Play sender builder for the **original ESP-32/ESP-32S**. The current builder's **automatic 4 MB file-picker path** and the ESP32-S3 builder have both been hardware-tested. A FallingBird image built from this v1.0.1 release was confirmed working on an original ESP32/ESP32S. The larger original ESP-32 command-line layouts have only been linked locally.
 
 ## One ZIP with both builders
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `256bf2e8d176defe13f6fbe04db03e4a0ff356f4de917eacc69bc8676db8d761`.
+ZIP SHA-256: `81d819114b54a5f8680f35638efbc78b55276c756b8d91a588e4e35d030bfe08`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
