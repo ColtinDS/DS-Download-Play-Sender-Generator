@@ -6,11 +6,11 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `a8c39f21fdda301ba1d7a89782f081535e7e3cbb5ef1a1237a6dcfeb489383b5`.
+ZIP SHA-256: `6acaba71261dd43aaa3affc31f8975fe7729b335c2ef9cea428be7847b7099f7`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
-| ESP32-S3 | `ESP32-S3/` | Up to 4 MiB | Hardware-tested by owner; updated input errors, labels, and guide |
+| ESP32-S3 | `ESP32-S3/` | Up to 4 MiB | Hardware-tested v1.0.0 builder, unchanged byte for byte |
 | Original ESP-32/ESP-32S | `Original-ESP32/` | 2 MiB in the file picker; 3 MiB with an advanced 8 MB or 16 MB command-line layout | Separate builder; hardware-tested with its automatic 4 MB file picker |
 
 Each folder contains its own source, guide, and Windows launchers. Open the folder matching the chip on your board and run **Build with my files.cmd** there. The ZIP contains no DS Download Station dump, GBA BIOS, selected `.nds`, generated firmware, or cartridge data. The [main README](README.md) links the [S3 guide](builder_s3/README.md) and [original ESP-32 guide](builder_esp32/README.md).
@@ -24,7 +24,7 @@ If a board is known to have at least 8 MB or 16 MB of flash, the command line ca
 ## Verification and limits
 
 - The `Original-ESP32/` folder uses the local test candidate identified by the owner. Its chip target, 4 MB layout, transfer logic, and timing are preserved. The release package excludes unrelated chip sources.
-- The S3 transfer and timing logic in `ESP32-S3/` remains unchanged from v1.0.0. The refreshed package reports malformed inputs clearly and updates its diagnostic labels and guide. The original v1.0.0 ZIP SHA-256 is `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`.
+- Every file in `ESP32-S3/` matches the v1.0.0 S3 ZIP byte for byte. The v1.0.0 ZIP SHA-256 is `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`.
 - A local 4 MB layout linker probe with a synthetic 3 MiB embedded asset produced a 3,896,272-byte app inside a 4,128,768-byte app partition. This compile/link probe was not a DS hardware test of that asset.
 - A successful transfer does not guarantee that every DS program starts through Download Play. The owner observed Flappy Bird DS black-screening, FallingBird DS working, and Aperture Science DS white-screening in S3 tests.
 - S2, C3, C5, and C6 remain local test candidates and are **not** included in this release.

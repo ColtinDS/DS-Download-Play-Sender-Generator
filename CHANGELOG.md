@@ -3,12 +3,11 @@
 ## 1.0.1
 
 - Added a separate builder and source tree for the original ESP-32/ESP-32S. Its automatic 4 MB file-picker path was tested on DS hardware.
-- Packaged both builders in one v1.0.1 ZIP, in separate chip folders. The S3 transfer and timing logic remains the same as v1.0.0; its guide now describes original ESP-32 support.
-- Improved malformed `.nds` error handling in the S3 file picker and ignored local build files for both builders.
-- Updated S3 sender diagnostics to describe the selected program more clearly. The original ESP-32 builder's automatic 4 MB file-picker path was hardware-tested.
+- Packaged both builders in one v1.0.1 ZIP, in separate chip folders. Every file in the S3 folder matches the v1.0.0 ZIP byte for byte.
+- Ignored local build files for both builders.
 - Clarified how to select the Universal Online Installer and ESP-IDF v5.5.6 on Espressif's Windows download page.
 - The original ESP-32 file picker uses a 4 MB layout without asking for flash size or scanning the board; it accepts `.nds` inputs up to 2 MiB. Its command line retains explicit 8 MB and 16 MB layouts for boards known to have that capacity, with a 3 MiB input limit. The larger layouts have been linked locally but have not been hardware tested.
-- Updated the README, chip-specific guide, and release notes to distinguish hardware-tested paths from local compile and linker probes. ESP32-S2, C3, C5, and C6 remain unreleased pending hardware tests.
+- Updated the main README, original ESP-32 guide, and release notes to distinguish hardware-tested paths from local compile and linker probes. ESP32-S2, C3, C5, and C6 remain unreleased pending hardware tests.
 
 ## 1.0.0
 

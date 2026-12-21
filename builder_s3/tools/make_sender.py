@@ -439,18 +439,15 @@ CLIENT_FILE_NAME = "rom0000d"
 
 def prepare_client(client_data, haxx):
     """Rewrite the client's header so the receiving DS runs the exploit code."""
-    try:
-        client = Rom(client_data)
-        if client.field(0x38) >= 0x03000000:
-            # ARM7 code meant for WRAM: prepend a stub that copies it there.
-            stub = bytearray(haxx["arm7Fix"])
-            struct.pack_into("<III", stub, 0x28, client.field(0x34), client.field(0x38), client.field(0x3C))
-            client.arm7 = bytes(stub) + client.arm7
-            client.set_field(0x38, 0x02380000)
-            client.set_field(0x34, 0x02380000)
-        data = bytearray(client.write(multiboot=True))
-    except (IndexError, struct.error, UnicodeError) as error:
-        raise ValueError("The selected .nds has invalid filesystem, overlay, or banner data.") from error
+    client = Rom(client_data)
+    if client.field(0x38) >= 0x03000000:
+        # ARM7 code meant for WRAM: prepend a stub that copies it there.
+        stub = bytearray(haxx["arm7Fix"])
+        struct.pack_into("<III", stub, 0x28, client.field(0x34), client.field(0x38), client.field(0x3C))
+        client.arm7 = bytes(stub) + client.arm7
+        client.set_field(0x38, 0x02380000)
+        client.set_field(0x34, 0x02380000)
+    data = bytearray(client.write(multiboot=True))
 
     arm9_offset = struct.unpack_from("<I", data, 0x20)[0]
     arm9_load, arm9_size = struct.unpack_from("<II", data, 0x28)
