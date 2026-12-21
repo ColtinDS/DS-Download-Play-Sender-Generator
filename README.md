@@ -82,6 +82,10 @@ The requested BIOS is always validated. Generic `.nds` programs have no standard
 
 No date or compatibility claim is made for the planned ports. A firmware image must match the chip it was built for.
 
+## AI assistance
+
+This generator used AI assistance during development and documentation. The hardware results reported here come from hands-on testing.
+
 ## Credits and source
 
 - **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator builds on that base and the later 1.2.5 transfer work.

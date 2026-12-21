@@ -6,7 +6,7 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `81d819114b54a5f8680f35638efbc78b55276c756b8d91a588e4e35d030bfe08`.
+ZIP SHA-256: `91134d4fc46bb0c9eafb9e6bacd5ea48f2b5e04db9a9594fb8a4ea97054d88ca`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
@@ -27,6 +27,10 @@ If a board is known to have at least 8 MB or 16 MB of flash, the command line ca
 - A local 4 MB layout linker probe with a synthetic 3 MiB embedded asset produced a 3,896,272-byte app inside a 4,128,768-byte app partition. This compile/link probe was not a DS hardware test of that asset.
 - A successful transfer does not guarantee that every DS program starts through Download Play. The owner observed Flappy Bird DS black-screening, FallingBird DS working, and Aperture Science DS white-screening in S3 tests.
 - S2, C3, C5, and C6 are **not** included in this release; their builders still need hardware verification.
+
+## AI assistance
+
+This generator used AI assistance during development and documentation. The hardware results reported here come from hands-on testing.
 
 ## Credits
 
