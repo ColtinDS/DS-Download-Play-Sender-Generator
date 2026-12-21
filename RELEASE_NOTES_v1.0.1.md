@@ -23,11 +23,10 @@ If a board is known to have at least 8 MB or 16 MB of flash, the command line ca
 
 ## Verification and limits
 
-- The `Original-ESP32/` folder uses the local test candidate identified by the owner. Its chip target, 4 MB layout, transfer logic, and timing are preserved. The release package excludes unrelated chip sources.
 - Every file in `ESP32-S3/` matches the v1.0.0 S3 ZIP byte for byte. The v1.0.0 ZIP SHA-256 is `0a37f502ff98b18209d84295893273b20f1850da30090144d1f466c426ffb502`.
 - A local 4 MB layout linker probe with a synthetic 3 MiB embedded asset produced a 3,896,272-byte app inside a 4,128,768-byte app partition. This compile/link probe was not a DS hardware test of that asset.
 - A successful transfer does not guarantee that every DS program starts through Download Play. The owner observed Flappy Bird DS black-screening, FallingBird DS working, and Aperture Science DS white-screening in S3 tests.
-- S2, C3, C5, and C6 remain local test candidates and are **not** included in this release.
+- S2, C3, C5, and C6 are **not** included in this release; their builders still need hardware verification.
 
 ## Credits
 
