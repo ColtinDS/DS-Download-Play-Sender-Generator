@@ -15,7 +15,7 @@ Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Downlo
 | ESP32-S3 | `ESP32-S3/`; [S3 guide](builder_s3/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
 | Original ESP-32/ESP-32S | `Original-ESP32/`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
 
-The S3 transfer and timing logic is unchanged from v1.0.0; its current source reports malformed inputs and labels the selected program more clearly. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder_s3/) and [original ESP-32 source](builder_esp32/) in this repository.
+The entire S3 builder matches v1.0.0 byte for byte. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder_s3/) and [original ESP-32 source](builder_esp32/) in this repository.
 
 ## Requirements
 

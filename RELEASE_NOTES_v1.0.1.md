@@ -6,7 +6,7 @@ Version **1.0.1** adds a separate Download Play sender builder for the **origina
 
 Download the single release asset, `DS-Download-Play-Sender-Generator-v1.0.1.zip`, and extract it. Its folders are:
 
-ZIP SHA-256: `6acaba71261dd43aaa3affc31f8975fe7729b335c2ef9cea428be7847b7099f7`.
+ZIP SHA-256: `256bf2e8d176defe13f6fbe04db03e4a0ff356f4de917eacc69bc8676db8d761`.
 
 | Board | Folder | `.nds` limit | Status |
 | --- | --- | --- | --- |
