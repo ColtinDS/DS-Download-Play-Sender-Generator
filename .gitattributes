@@ -1,0 +1,7 @@
+# Preserve tested builder source bytes across Windows and GitHub checkouts.
+builder_s3/** -text
+builder_esp32/** -text
+builder_s2/** -text
+builder_c3/** -text
+builder_c5/** -text
+builder_c6/** -text
