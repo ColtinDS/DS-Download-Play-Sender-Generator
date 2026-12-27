@@ -19,7 +19,7 @@ Get the **single `DS-Download-Play-Sender-Generator-v1.1.0.zip`** from the [v1.1
 
 The owner confirmed DS hardware success with all six board families. These tests establish the tested sender and program paths, **not compatibility with every `.nds` or every flash capacity**. A small program can fit a smaller board; a program below the input limit can still exceed the selected flash layout's app partition. The builder reports that error rather than creating an oversized image. Choose the **actual** flash capacity of your board for S3/S2/C3/C5/C6; the builder does not scan it. The original ESP32 file picker deliberately uses a safe 4 MB layout without a size question. Its advanced command line supports a 3 MiB input on a known 8 MB or 16 MB board; that larger-layout path has only been linked locally.
 
-No Station dump, BIOS, selected program, generated firmware, or cartridge data is included in the release. The [S3 source](builder_s3/), [original ESP32 source](builder_esp32/), [S2 source](builder_s2/), [C3 source](builder_c3/), [C5 source](builder_c5/), and [C6 source](builder_c6/) are separate. Their `README.md` files provide chip-specific details. The S3 and original ESP32 implementations retain their tested behavior. **This page and the [v1.1.0 bundle guide](BUNDLE_README_v1.1.0.md) describe the current six-chip package**.
+No Station dump, BIOS, selected program, generated firmware, or cartridge data is included in the release. The [S3 source](builder_s3/), [original ESP32 source](builder_esp32/), [S2 source](builder_s2/), [C3 source](builder_c3/), [C5 source](builder_c5/), and [C6 source](builder_c6/) are separate. Their `README.md` files provide chip-specific details. The S3 and original ESP32 implementations retain their tested behavior. **This page and the [v1.1.0 release guide](docs/releases/v1.1.0.md) describe the current six-chip package**.
 
 ## Install the Windows build tools
 
@@ -49,7 +49,7 @@ A completed transfer does not guarantee that every DS program can run without a 
 
 ## Version history, credits, and notices
 
-See the [changelog](CHANGELOG.md) and [v1.1.0 release notes](RELEASE_NOTES_v1.1.0.md). The previous [v1.0.1 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1) remains available.
+See the [changelog](CHANGELOG.md) and the versioned release guides: [v1.0.0](docs/releases/v1.0.0.md), [v1.0.1](docs/releases/v1.0.1.md), and [v1.1.0](docs/releases/v1.1.0.md). Published ZIPs remain on the [Releases page](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases).
 
 - **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator also uses the later 1.2.5 transfer work.
 - **shutterbug2000, Gericom, and Apache Thunder** are credited for [HaxxStation](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). **Gericom** also wrote [dspatch](https://github.com/Gericom/dspatch).
