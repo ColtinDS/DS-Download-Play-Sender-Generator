@@ -6,7 +6,7 @@ The S3 sender began with **Shinygati's** original firmware base from [GBARunner 
 
 ## Download and board choice
 
-Get the **single `DS-Download-Play-Sender-Generator-v1.1.0.zip`** from the [v1.1.0 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.1.0). Extract the whole ZIP, then open **only the folder matching your board's chip**.
+Get the **single `DS-Download-Play-Sender-Generator-v1.1.0.zip`** from the [v1.1.0 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.1.0). Extract the entire generator ZIP to a short, writable folder with no spaces in the full path, such as `C:\DSDownloadPlay`. ESP-IDF can fail to build projects in paths that contain spaces. Open **only the folder matching your board's chip**.
 
 | Board | ZIP folder | File-picker `.nds` limit | File picker flash layout | Hardware status |
 | --- | --- | --- | --- | --- |
@@ -31,15 +31,17 @@ No Station dump, BIOS, selected program, generated firmware, or cartridge data i
 
 You need Windows, [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter for the file picker, and **ESP-IDF 5.5.6** with support for your board's chip. ESP-IDF is Espressif's free compiler and build tools. You do not need to write code or use a command prompt for the normal file-picker path.
 
-1. Open [Espressif's Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the small **Universal Online Installer**. The version-specific offline downloads on that page are different installers.
-2. Run it, select **ESP-IDF v5.5.6**, and select support for your exact chip. Keep the default `C:\Espressif` location if convenient. The installer adds the compiler, CMake, Ninja, and ESP-IDF Python environment.
-3. Install Python 3 for Windows if it is not already installed. The ESP-IDF Python environment is separate from the Python used to open the builder's file picker.
+1. Download the **ESP-IDF v5.5.6 offline installer** [`esp-idf-tools-setup-offline-5.5.6.exe`](https://github.com/espressif/idf-installer/releases/download/offline-5.5.6/esp-idf-tools-setup-offline-5.5.6.exe) (about 1.6 GB) from [Espressif's v5.5.6 release](https://github.com/espressif/idf-installer/releases/tag/offline-5.5.6). The builders look for this exact version. If you already have it installed with support for your chip, skip to step 3.
+2. Run the installer, keep the default `C:\Espressif` location and include support for your board's chip. The installer sets up the compiler, CMake, Ninja and the ESP-IDF Python environment. The builders look for the framework at `C:\Espressif\frameworks\esp-idf-v5.5.6`.
+3. Install Python 3 for Windows if needed. The file picker uses a separate Python installation from ESP-IDF.
 
-If ESP-IDF is elsewhere, the builders can use `IDF_PATH` and `IDF_TOOLS_PATH`, or `DSGBALINK_TOOLCHAINS` pointing to a folder containing `esp-idf-v5.5.6` and `idf-tools`. All firmware builds run on your PC. The first run may download a pinned [dspatch](https://github.com/Gericom/dspatch) source file; the builder checks its hash.
+All firmware builds run on your PC. The first build needs internet access to download a [dspatch](https://github.com/Gericom/dspatch) source file unless the builder has already cached it. The builder checks its hash.
+
+If ESP-IDF is elsewhere, set `IDF_PATH` to your `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the tools root. For a local bundle, point `DSGBALINK_TOOLCHAINS` to a folder containing `esp-idf-v5.5.6` and `idf-tools`.
 
 ## Build and use
 
-1. Extract the entire release ZIP anywhere on your PC. Open the folder matching your board chip. Keep its subfolders together.
+1. Open the folder for your chip in the extracted ZIP and keep its subfolders together. If you get a path error, try extracting the ZIP directly to `C:\DSDownloadPlay`.
 2. Double-click **Build with my files.cmd** inside that folder. On S2, C3, C5, and C6, select your board's flash capacity.
 3. Select your own **USA DS Download Station Volume 1** dump, **16 KiB GBA BIOS**, and DS `.nds`. Save to a **new** output `.bin` filename; do not choose an input file as the output. The first build may take several minutes.
 4. [Flash the `.bin` at `0x0`](https://esptool.spacehuhn.com/) to the matching ESP32 chip using its serial/COM port. If your S3 board has two USB-C ports, use the one labeled **COM** to flash; after flashing and resetting, either port can power that board.

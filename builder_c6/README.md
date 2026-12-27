@@ -7,14 +7,16 @@ The chip is fixed to `esp32c6` by `target.json`. The file picker starts with a *
 ## What you need
 
 - A Windows PC with [Python 3 for Windows](https://www.python.org/downloads/windows/) and Tkinter. You do not need to write code.
-- [ESP-IDF v5.5.6 for Windows](https://dl.espressif.com/dl/esp-idf/) with **ESP32-C6** support. Choose the **Universal Online Installer**, then select **v5.5.6** and this chip in the installer. The default `C:\Espressif` location is found automatically. If you installed elsewhere, set `IDF_PATH` and `IDF_TOOLS_PATH`, or point `DSGBALINK_TOOLCHAINS` to a folder containing `esp-idf-v5.5.6` and `idf-tools`.
+- Download the **ESP-IDF v5.5.6 offline installer** [`esp-idf-tools-setup-offline-5.5.6.exe`](https://github.com/espressif/idf-installer/releases/download/offline-5.5.6/esp-idf-tools-setup-offline-5.5.6.exe) (about 1.6 GB) from [Espressif's v5.5.6 release](https://github.com/espressif/idf-installer/releases/tag/offline-5.5.6). Run the installer, keep the default `C:\Espressif` location and include support for **ESP32-C6**.
 - Your own **DS Download Station Volume 1 (USA)** dump, SHA-1 `f18b55f3e1259c03e10d0ecb549693b42905ceb5`.
 - Your own **16 KiB GBA BIOS**, SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492`.
 - A DS `.nds` program within the limit above.
 
+The builder looks for `C:\Espressif\frameworks\esp-idf-v5.5.6`. If you installed elsewhere, set `IDF_PATH` and `IDF_TOOLS_PATH`, or point `DSGBALINK_TOOLCHAINS` to a folder containing `esp-idf-v5.5.6` and `idf-tools`.
+
 ## Build, flash, and use
 
-1. Extract the whole release ZIP and open the `ESP32-C6/` folder. Keep its files and subfolders together.
+1. Extract the entire generator ZIP to a short, writable folder with no spaces in the full path, such as `C:\DSDownloadPlay`. Open `ESP32-C6/` and keep its subfolders together.
 2. Double-click **Build with my files.cmd**. Select your board's real flash capacity and the three input files, then choose a **new** output `.bin` path. The first compile can take several minutes. The build log is `build\last-build.log`.
 3. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to an **ESP32-C6** board through its serial/COM port. Match the chip and selected flash capacity to the board.
 4. On the DS, open **DS Download Play**, select **HaxxStation**, and choose the program. If connection fails, drops, or download progress stalls for over 15 seconds, reset the DS and ESP32 and retry.

@@ -8,6 +8,7 @@
 - Updated the bundle guide, chip guides, build completion messages, release notes, and source documentation to reflect the confirmed tests and chip-specific flash and `.nds` limits.
 - Clarified the current six-chip status in the S3 and original ESP32 guides, corrected the four new guides' CLI-help wording, and documented their legacy DS menu label. Builder code and firmware are unchanged.
 - Consolidated each version's source-side bundle and release instructions under `docs/releases/`. The v1.1.0 ZIP uses the same guide as the source. Only the seven README files changed in the ZIP.
+- Updated Windows setup to link the [ESP-IDF v5.5.6 offline installer](https://github.com/espressif/idf-installer/releases/tag/offline-5.5.6) and recommend a short extraction path without spaces, such as `C:\DSDownloadPlay`.
 - No user Station dump, BIOS, selected program, or generated firmware is distributed.
 
 ## 1.0.1
@@ -15,7 +16,7 @@
 - Added a separate builder and source tree for the original ESP-32/ESP-32S. Its automatic 4 MB file-picker path was tested on DS hardware.
 - Packaged both builders in one v1.0.1 ZIP, in separate chip folders. Every file in the S3 folder matches the v1.0.0 ZIP byte for byte.
 - Ignored local build files for both builders.
-- Clarified how to select the Universal Online Installer and ESP-IDF v5.5.6 on Espressif's Windows download page.
+- Clarified the Windows setup instructions for ESP-IDF v5.5.6.
 - The original ESP-32 file picker uses a 4 MB layout without asking for flash size or scanning the board; it accepts `.nds` inputs up to 2 MiB. Its command line retains explicit 8 MB and 16 MB layouts for boards known to have that capacity, with a 3 MiB input limit. The larger layouts have been linked locally but have not been hardware tested.
 - Updated the main README, original ESP-32 guide, and release notes to distinguish hardware-tested paths from local compile and linker probes. ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6 followed in v1.1.0 after hardware testing.
 

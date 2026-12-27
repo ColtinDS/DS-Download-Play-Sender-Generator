@@ -17,8 +17,8 @@ No Station dump, BIOS, selected program, completed sender firmware, or game ROM 
 
 ### Getting ESP-IDF on Windows
 
-1. Visit [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the **Universal Online Installer**. It is the small download that installs the framework and tools together; an ESP-IDF source archive alone is insufficient.
-2. Run it, choose **ESP-IDF v5.5.6** and **ESP32-S3** support, and install the framework and tools under `C:\Espressif`. Allow the downloads to finish. The builder has been tested with v5.5.6, so do not choose a newer version offered by default.
+1. Download the **ESP-IDF v5.5.6 offline installer** [`esp-idf-tools-setup-offline-5.5.6.exe`](https://github.com/espressif/idf-installer/releases/download/offline-5.5.6/esp-idf-tools-setup-offline-5.5.6.exe) (about 1.6 GB) from [Espressif's v5.5.6 release](https://github.com/espressif/idf-installer/releases/tag/offline-5.5.6).
+2. Run the installer, keep the default `C:\Espressif` location and include support for **ESP32-S3**. Allow the compiler, CMake, Ninja and the ESP-IDF Python environment to finish installing.
 3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) if needed for **Build with my files.cmd**. The ESP-IDF installer also provides a separate Python environment for compilation.
 
 The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and the tools installed under `C:\Espressif`. If you already installed them elsewhere, set `IDF_PATH` to the `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the matching tools root, or set `DSGBALINK_TOOLCHAINS` to a folder containing both `esp-idf-v5.5.6` and `idf-tools`.
@@ -27,7 +27,7 @@ The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and
 
 Use the file picker on boards with **at least 8 MB of flash**. It does not ask for flash size. For a 4 MB board, use the command line with `--flash-size 4MB` and a smaller program. For a 16 MB layout on a 16 MB board, specify `--flash-size 16MB` on the command line.
 
-1. Extract the whole ZIP to a folder on your PC. Keep its subfolders together.
+1. Extract the entire generator ZIP to a short, writable folder with no spaces in the full path, such as `C:\DSDownloadPlay`. Open `ESP32-S3/` and keep its subfolders together.
 2. Double-click **Build with my files.cmd**.
 3. Pick the USA Download Station `.nds`, your GBA BIOS, and the `.nds` you want to send.
 4. Choose a **new** output `.bin` path. The builder refuses to overwrite an existing file.
@@ -71,7 +71,7 @@ Run **Build CLI.cmd** from this folder if you want to specify paths directly:
 & '.\Build CLI.cmd' --station 'C:\path\to\station.nds' --bios 'C:\path\to\bios.bin' --nds 'C:\path\to\program.nds' --output 'C:\path\to\sender.bin' --flash-size 8MB
 ```
 
-The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. When using a toolchain bundle, the builder temporarily maps its discovered location to an available drive letter for the Windows Xtensa compiler, regardless of where you extract the ZIP. It removes that mapping when the build ends. An installed `C:\Espressif` toolchain does not need the mapping.
+The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. When using a toolchain bundle, the builder temporarily maps its discovered location to an available drive letter for the Windows Xtensa compiler. It removes that mapping when the build ends. An installed `C:\Espressif` toolchain does not need the mapping.
 
 ## Source and privacy
 
