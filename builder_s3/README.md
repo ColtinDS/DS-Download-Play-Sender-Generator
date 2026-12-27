@@ -2,13 +2,13 @@
 
 This ESP32-S3 Windows builder was first released in **v1.0.0**. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
 
-The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original Celio project and release are separate.
+The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description and rebuilds the embedded Download Play assets for the selected `.nds`. The file picker always uses an 8 MB flash layout. The original Celio project and release are separate.
 
 ## What you need
 
 - Windows 11 and [Python 3 for Windows](https://www.python.org/downloads/windows/) for the file picker.
 - **ESP-IDF 5.5.6** with ESP32-S3 support. This is Espressif's free compiler and build-tool package. The builder runs it for you; no coding or editor is required.
-- An ESP32-S3 board with **at least 8 MB of flash** to allow the full 4 MiB `.nds` input range. The command line can target 4 MB flash for smaller programs or 16 MB flash for larger boards. Check your actual board capacity before flashing.
+- An ESP32-S3 board with **at least 8 MB of flash** to allow the full 4 MiB `.nds` input range. Check your board capacity before flashing.
 - Your own DS Download Station Volume 1 (USA) dump. The accepted SHA-1 is `f18b55f3e1259c03e10d0ecb549693b42905ceb5`.
 - Your own 16 KiB GBA BIOS. The accepted SHA-1 is `300c20df6731a33952ded8c436f7f186d25d3492`.
 - A DS `.nds` program up to 4 MiB. Its ARM9 and ARM7 sections must be valid.
@@ -24,6 +24,8 @@ No Station dump, BIOS, selected program, completed sender firmware, or game ROM 
 The builder automatically looks for `C:\Espressif\frameworks\esp-idf-v5.5.6` and the tools installed under `C:\Espressif`. If you already installed them elsewhere, set `IDF_PATH` to the `esp-idf-v5.5.6` folder and `IDF_TOOLS_PATH` to the matching tools root, or set `DSGBALINK_TOOLCHAINS` to a folder containing both `esp-idf-v5.5.6` and `idf-tools`.
 
 ## Build with the file picker
+
+Use the file picker on boards with **at least 8 MB of flash**. It does not ask for flash size. For a 4 MB board, use the command line with `--flash-size 4MB` and a smaller program. For a 16 MB layout on a 16 MB board, specify `--flash-size 16MB` on the command line.
 
 1. Extract the whole ZIP to a folder on your PC. Keep its subfolders together.
 2. Double-click **Build with my files.cmd**.
@@ -55,7 +57,7 @@ These are retry steps for intermittent connection or transfer stalls. They do no
 
 Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this; **FallingBird DS worked** in the owner's hardware test. Flappy Bird's NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading, and resetting the DS or ESP32-S3 will not resolve a repeatable startup failure of this kind.
 
-**Aperture Science DS** also failed in the owner's Download Play test: it began booting, then showed a white screen. The [game's installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) say it requires NitroFS and an `asds` folder beside the `.nds` when run from a flashcart. Download Play does not provide that flashcart file environment, so a startup file-access failure is a plausible cause. The white screen alone does not identify the exact failing call. A successful transfer or initial boot does not establish that a program will run through Download Play.
+**Aperture Science DS** started to boot on the S3, then showed a white screen. The [installation guide](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) requires NitroFS and recommends placing the `asds` folder beside the `.nds` file. The game creates that folder automatically if it is missing. Download Play may lack the file access the game expects, but the white screen alone does not establish the cause. A successful transfer or initial boot does not establish that a program will run through Download Play.
 
 ## How the BIOS input is used
 
@@ -73,7 +75,7 @@ The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker chec
 
 ## Source and privacy
 
-The original ESP32-S3 sender firmware base was developed by **Shinygati** for [GBARunner 3 Celio 1.2.2 Download Play](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2); this generator uses its later [1.2.5 transfer logic](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The original [HaxxStation announcement](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/) credits **shutterbug2000, Gericom, and Apache Thunder** for the exploit. **Gericom** also made the [dspatch patcher](https://github.com/Gericom/dspatch), ported here to Python for the pinned patching path. **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing.
+The original ESP32-S3 sender firmware base was developed by **Shinygati** for [GBARunner 3 Celio 1.2.2 Download Play](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2); this generator uses its later [1.2.5 transfer logic](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The original [HaxxStation announcement](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/) credits **shutterbug2000, Gericom, and Apache Thunder** for the exploit and **Jaames and Robz8** for the graphics. **Gericom** also made the [dspatch patcher](https://github.com/Gericom/dspatch), ported here to Python for the pinned patching path. **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing.
 
 Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
 
