@@ -1,93 +1,58 @@
 # DS Download Play Sender Generator
 
-Build a DS Download Play sender for an **ESP32-S3** or the **original ESP-32/ESP-32S**. Version **1.0.1** has one ZIP containing a separate builder folder for each chip. Each accepts your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`, then creates a firmware image for [flashing at address `0x0`](https://esptool.spacehuhn.com/). Use the folder that matches the chip on your board.
+Build a DS Download Play sender for **ESP32-S3, original ESP32/ESP32S, ESP32-S2, ESP32-C3, ESP32-C5, or ESP32-C6**. Version **1.1.0** has one ZIP with a separate builder folder for each board family. Use your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and DS `.nds`; the builder creates a chip-specific `.bin` to [flash at address `0x0`](https://esptool.spacehuhn.com/).
 
-The ESP32-S3 sender began with **Shinygati's original Download Play firmware base** for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later transfer handling from the [1.2.5 ESP32-S3 sender](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5), rebuilds the Download Play payload for the selected program, and links it locally. **This is a separate project and release**; it does not replace GBARunner 3 Celio.
+The S3 sender began with **Shinygati's** original firmware base from [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator uses the later 1.2.5 Download Play transfer work. The C5 and C6 builders incorporate the radio settings from the [hardware-tested 1.3.0 senders](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.3.0). This is a separate, standalone generator project.
 
-The S3 builder was tested on a real DS and ESP32-S3 **using a USA DS Download Station Volume 1 dump**. The current [original ESP-32 builder](builder_esp32/README.md) has also been hardware-tested using its **automatic 4 MB file-picker path**; a FallingBird image built from the v1.0.1 release was confirmed working on an original ESP32/ESP32S. The 8 MB and 16 MB command-line paths have only been linked locally. The S2, C3, C5, and C6 versions are not included in this release. Program compatibility varies by `.nds`.
+## Download and board choice
 
-## Download
+Get the **single `DS-Download-Play-Sender-Generator-v1.1.0.zip`** from the [v1.1.0 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.1.0). Extract the whole ZIP, then open **only the folder matching your board's chip**.
 
-Get the **v1.0.1 release** from [Releases](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1). Download its **one ZIP**, `DS-Download-Play-Sender-Generator-v1.0.1.zip`. After extraction, choose one of its two builder folders:
+| Board | ZIP folder | File-picker `.nds` limit | Default flash layout | Hardware result |
+| --- | --- | --- | --- | --- |
+| ESP32-S3 | `ESP32-S3/` | 4 MiB (4,194,304 bytes) | 8 MB | Tested; builder preserved from v1.0.0 |
+| Original ESP32/ESP32S | `Original-ESP32/` | 2 MiB (2,097,152 bytes) | Automatic 4 MB | Tested; builder preserved from v1.0.1 |
+| ESP32-S2 | `ESP32-S2/` | 3 MiB (3,145,728 bytes) | 8 MB | Original S2 candidate tested |
+| ESP32-C3 | `ESP32-C3/` | 4 MiB (4,194,304 bytes) | 8 MB | Original C3 candidate tested |
+| ESP32-C5 | `ESP32-C5/` | 4 MiB (4,194,304 bytes) | 4 MB | Revised 1.3.0-radio candidate tested |
+| ESP32-C6 | `ESP32-C6/` | 4 MiB (4,194,304 bytes) | 4 MB | Revised 1.3.0-radio candidate tested |
 
-| Board chip | Folder and guide | File picker `.nds` limit | Advanced command-line `.nds` limit |
-| --- | --- | --- | --- |
-| ESP32-S3 | `ESP32-S3/`; [S3 guide](builder_s3/README.md) | Up to 4 MiB with an 8 MB or larger board | Up to 4 MiB |
-| Original ESP-32/ESP-32S | `Original-ESP32/`; [original ESP-32 guide](builder_esp32/README.md) | Up to 2 MiB with its automatic 4 MB layout | Up to 3 MiB with an explicitly selected 8 MB or 16 MB layout on a board known to have that flash capacity |
+The owner confirmed DS hardware success with all six board families. These tests establish the tested sender and program paths, **not compatibility with every `.nds` or every flash capacity**. A small program can fit a smaller board; a program below the input limit can still exceed the selected flash layout's app partition. The builder reports that error rather than creating an oversized image. Choose the **actual** flash capacity of your board for S3/S2/C3/C5/C6; the builder does not scan it. The original ESP32 file picker deliberately uses a safe 4 MB layout without a size question. Its advanced command line supports a 3 MiB input on a known 8 MB or 16 MB board; that larger-layout path has only been linked locally.
 
-The entire S3 builder matches v1.0.0 byte for byte. The original ESP-32 builder cannot accept a 4 MiB `.nds`, even with more flash. No Nintendo dump, BIOS, selected program, or prebuilt sender is distributed. You can inspect the [S3 source](builder_s3/) and [original ESP-32 source](builder_esp32/) in this repository.
+No Station dump, BIOS, selected program, generated firmware, or cartridge data is included in the release. The [S3 source](builder_s3/), [original ESP32 source](builder_esp32/), [S2 source](builder_s2/), [C3 source](builder_c3/), [C5 source](builder_c5/), and [C6 source](builder_c6/) are separate. Their `README.md` files provide chip-specific details. The preserved S3 and original ESP32 guides describe their earlier releases; **this page and the [v1.1.0 bundle guide](BUNDLE_README_v1.1.0.md) describe the current six-chip package**.
 
-## Requirements
+## Install the Windows build tools
 
-| Item | Requirement |
-| --- | --- |
-| Computer | Windows 11, [Python 3 for Windows](https://www.python.org/downloads/windows/) for the file picker, and **ESP-IDF 5.5.6** with support for your board's chip |
-| Board | ESP32-S3 or original ESP-32/ESP-32S; the original file picker uses a 4 MB layout, while the S3 needs **8 MB or more flash** for the full 4 MiB input range |
-| Station | Your own **DS Download Station Volume 1 (USA)** dump, SHA-1 `f18b55f3e1259c03e10d0ecb549693b42905ceb5` |
-| BIOS | Your own **16 KiB GBA BIOS**, SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492` |
-| Program | A DS `.nds` with valid ARM9 and ARM7 sections; the S3 file picker accepts up to **4,194,304 bytes**, and the original ESP-32 file picker accepts up to **2,097,152 bytes** |
+You need Windows, [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter for the file picker, and **ESP-IDF 5.5.6** with support for your board's chip. ESP-IDF is Espressif's free compiler and build tools. You do not need to write code or use a command prompt for the normal file-picker path.
 
-### Install the Windows build tools
+1. Open [Espressif's Windows installer page](https://dl.espressif.com/dl/esp-idf/) and download the small **Universal Online Installer**. The version-specific offline downloads on that page are different installers.
+2. Run it, select **ESP-IDF v5.5.6**, and select support for your exact chip. Keep the default `C:\Espressif` location if convenient. The installer adds the compiler, CMake, Ninja, and ESP-IDF Python environment.
+3. Install Python 3 for Windows if it is not already installed. The ESP-IDF Python environment is separate from the Python used to open the builder's file picker.
 
-ESP-IDF is Espressif's free software that turns the selected DS program into firmware for your ESP32. You only need to install it; the builder runs the compiler for you. You do not need to write code or install an editor.
+If ESP-IDF is elsewhere, the builders can use `IDF_PATH` and `IDF_TOOLS_PATH`, or `DSGBALINK_TOOLCHAINS` pointing to a folder containing `esp-idf-v5.5.6` and `idf-tools`. All firmware builds run on your PC. The first run may download a pinned [dspatch](https://github.com/Gericom/dspatch) source file; the builder checks its hash.
 
-1. Open [Espressif's official ESP-IDF v5 Windows installer page](https://dl.espressif.com/dl/esp-idf/). Near the top, download the small **Universal Online Installer**. The page also lists version-specific **Offline Installers** (currently including v5.5.7); those are different downloads. [Espressif says the online installer lets you select from available releases](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html).
-2. Run the online installer. On its ESP-IDF version screen choose **v5.5.6**, then choose support for your board's chip: **ESP32-S3** or the original **ESP32**. Keep its framework and tools under `C:\Espressif` so the builders can find them automatically. Let the installer finish downloading its compiler, CMake, Ninja, and Python build environment. These builders require the `esp-idf-v5.5.6` framework folder and were tested with v5.5.6; a newer default version is not a substitute.
-3. Install [Python 3 for Windows](https://www.python.org/downloads/windows/) for the builder's file picker. Its ESP-IDF Python environment is separate from the Python used to start the builder.
+## Build and use
 
-If ESP-IDF is already installed elsewhere, the builder can use `IDF_PATH` and `IDF_TOOLS_PATH`, or a toolchain bundle selected with `DSGBALINK_TOOLCHAINS`; see the guide for your chip. Everything compiles on your PC. The first run may fetch a pinned HaxxStation patch source file from [Gericom's dspatch](https://github.com/Gericom/dspatch); the builder checks its hash.
+1. Extract the entire release ZIP anywhere on your PC. Open the folder matching your board chip. Keep its subfolders together.
+2. Double-click **Build with my files.cmd** inside that folder. If it asks for flash capacity, choose your board's actual value.
+3. Select your own **USA DS Download Station Volume 1** dump, **16 KiB GBA BIOS**, and DS `.nds`. Save to a **new** output `.bin` filename; do not choose an input file as the output. The first build may take several minutes.
+4. [Flash the `.bin` at `0x0`](https://esptool.spacehuhn.com/) to the matching ESP32 chip using its serial/COM port. If your S3 board has two USB-C ports, use the one labeled **COM** to flash; after flashing and resetting, either port can power that board.
+5. On the DS, open **DS Download Play**, select **HaxxStation**, and choose the program.
 
-## Quick start
+The builders check Station and BIOS hashes, program sections, flash partition and image sizes, and refuse to overwrite an existing output. Their logs are under each builder's `build/` folder. The requested BIOS is validated, but generic `.nds` files have no standard GBA BIOS location. **BIOS embedded: no** is normal unless the program contains the exact reserved GBARunner BIOS slot. The generated `.bin` includes your selected program and Station-derived data; keep it private if those inputs are private.
 
-1. Download the single v1.0.1 ZIP and extract the whole ZIP. Open `ESP32-S3` or `Original-ESP32` according to your board chip; keep each folder's files and subfolders together.
-2. Double-click **Build with my files.cmd** inside that chip's folder.
-3. Choose the USA Station dump, BIOS, and program `.nds` when prompted.
-4. Choose a new output `.bin` file and wait for the build result. The first full compile can take several minutes.
-5. [Flash that `.bin` to the matching chip at address **`0x0`**](https://esptool.spacehuhn.com/) with the ESP Web Tool or your usual local flashing tool. If your S3 board has two USB-C ports, connect to the one labeled **COM** for flashing, then select its serial/COM port. After flashing and resetting that board, either USB-C port can power it.
-6. On the DS, open **DS Download Play**, select HaxxStation, and choose the program.
+## Recovery and program compatibility
 
-The [S3 guide](builder_s3/README.md) and [original ESP-32 guide](builder_esp32/README.md) cover command-line use, size limits, BIOS slot behavior, logs, and privacy. The original ESP-32 file picker does not ask for flash size or scan the board. Its command line has an advanced 8 MB or 16 MB option for confirmed larger boards, with a 3 MiB `.nds` limit from the firmware's linker region. That larger-layout path has only been linked locally.
+If HaxxStation does not connect to the sender Wi-Fi, a connection rarely drops while inside HaxxStation, or Download Play progress stops for **more than 15 seconds**, reset both the ESP32 and DS and retry. A failure that repeats at the same point after a reset may instead be a program compatibility issue.
 
-## If the connection stalls
+A completed transfer does not guarantee that every DS program can run without a flashcart filesystem or loader. In the owner's S3 tests, [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) finished transferring but black-screened after the final Nintendo logo; **FallingBird DS worked**. Flappy Bird's NitroFS files were present in the image, but it may expect a ROM path and storage from a loader; see the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). **Aperture Science DS** began booting then white-screened. Its [installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) call for NitroFS and a neighboring `asds` folder, which Download Play does not supply. The screen alone does not prove the precise failing call. Resetting will not solve a repeatable file-access requirement.
 
-The owner observed these intermittent quirks on the S3 during hardware use:
+## Version history, credits, and notices
 
-| Symptom | Normal recovery |
-| --- | --- |
-| HaxxStation opens but does not connect to the sender Wi-Fi | Restart the ESP32-S3 and reset the DS, then retry. |
-| The connection rarely drops while inside HaxxStation | Restart the ESP32-S3 and reset the DS, then reopen DS Download Play. |
-| DS Download Play progress stops for **more than 15 seconds** | Reset the DS and ESP32-S3, then start Download Play again. |
+See the [changelog](CHANGELOG.md) and [v1.1.0 release notes](RELEASE_NOTES_v1.1.0.md). The previous [v1.0.1 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.0.1) remains available.
 
-These resets are the usual recovery for minor connection or download stalls. A program that repeatedly fails after resets may have a different compatibility or build issue. The size limit for either builder does not promise that every `.nds` runs through Download Play.
+- **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator also uses the later 1.2.5 transfer work.
+- **shutterbug2000, Gericom, and Apache Thunder** are credited for [HaxxStation](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). **Gericom** also wrote [dspatch](https://github.com/Gericom/dspatch).
+- **FIX94** wrote the Wii DS ROM Sender framing reference. The source notice files remain with each builder.
 
-## Known program compatibility limit
-
-Some `.nds` programs finish downloading and show the final Nintendo logo, then stop on a black screen. The tested [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) did this; **FallingBird DS worked** in the owner's S3 hardware test. Flappy Bird's NitroFS graphics and sound files were intact in the generated image; a likely cause is that it expects a loader that supplies the ROM path through `argv` and access to storage, which DS Download Play does not provide. See the [NitroFS loader guide](https://blocksds.skylyrac.net/tutorial/intermediate/nitrofs/). The builder does not adapt a program's file loading, and resetting the DS or ESP32 will not resolve a repeatable startup failure of this kind.
-
-**Aperture Science DS** also failed in the owner's S3 Download Play test: it began booting, then showed a white screen. The [game's installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) say it requires NitroFS and an `asds` folder beside the `.nds` when run from a flashcart. Download Play does not provide that flashcart file environment, so a startup file-access failure is a plausible cause. The white screen alone does not identify the exact failing call. A successful transfer or initial boot does not establish that a program will run through Download Play.
-
-## What the builder changes
-
-The selected `.nds` is prepared for HaxxStation, packed with a menu and Station-derived assets, and compiled into firmware for the selected chip. Each builder checks the input hashes, program sections, linker partition size, and final image size. It refuses to overwrite an existing output. Temporary patched and compiled files are removed after the build. The generated `.bin` contains your selected program and Station-derived assets, so keep it private if the inputs are private.
-
-The requested BIOS is always validated. Generic `.nds` programs have no standard BIOS location. If the program has the **exact reserved GBARunner BIOS slot**, the builder fills it; otherwise the program is left unchanged and the result says **BIOS embedded: no**. There are no guessed binary patches.
-
-## Platform plan
-
-| Version | Sender boards | Status |
-| --- | --- | --- |
-| **1.0.0** | **ESP32-S3** | Released in this repository |
-| **1.0.1** | **Original ESP-32/ESP-32S** | Separate builder added and hardware-tested with the automatic 4 MB file picker |
-| Future update | ESP32-S2, ESP32-C3, ESP32-C5, ESP32-C6 | Local candidates; hardware verification needed before release |
-
-No date or compatibility claim is made for the planned ports. A firmware image must match the chip it was built for.
-
-## AI assistance
-
-This generator used AI assistance during development and documentation. The hardware results reported here come from hands-on testing.
-
-## Credits and source
-
-- **Shinygati** developed the original ESP32-S3 Download Play sender firmware base for [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2). This generator builds on that base and the later 1.2.5 transfer work.
-- **shutterbug2000, Gericom, and Apache Thunder** are credited for the [HaxxStation exploit](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/). Gericom also wrote the [dspatch Download Station patcher](https://github.com/Gericom/dspatch), which this builder ports to Python for the pinned patching path.
-- **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing.
+AI assistance was used during development and documentation. Hardware results come from hands-on testing.

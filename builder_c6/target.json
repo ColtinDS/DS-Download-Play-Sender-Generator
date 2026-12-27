@@ -1,0 +1,4 @@
+{
+  "chip": "esp32c6",
+  "flash_size": "4MB"
+}

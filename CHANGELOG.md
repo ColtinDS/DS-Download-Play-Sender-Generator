@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Added separate ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6 standalone builders in the single six-chip release ZIP. Their original S2/C3 subjects and revised C5/C6 subjects passed DS hardware tests.
+- Brought the revised C5/C6 radio startup and transmit settings from the hardware-tested GBARunner 3 Celio 1.3.0 senders into their standalone generators.
+- Preserved the ESP32-S3 and original ESP32 builder implementations from the earlier releases. Every board family keeps its own launcher, source, target setting, and guide.
+- Updated the bundle guide, chip guides, build completion messages, release notes, and source documentation to reflect the confirmed tests and chip-specific flash and `.nds` limits.
+- No user Station dump, BIOS, selected program, or generated firmware is distributed.
+
 ## 1.0.1
 
 - Added a separate builder and source tree for the original ESP-32/ESP-32S. Its automatic 4 MB file-picker path was tested on DS hardware.
