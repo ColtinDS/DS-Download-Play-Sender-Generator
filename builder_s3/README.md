@@ -1,6 +1,6 @@
 # DS Download Play Sender Generator ESP-32S3
 
-Version **1.0.0** is a Windows builder for an ESP32-S3 Download Play sender. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
+This ESP32-S3 Windows builder was first released in **v1.0.0**. Select your own **DS Download Station Volume 1 (USA)** dump, **16 KiB GBA BIOS**, and a `.nds` file no larger than **4 MiB (4,194,304 bytes)**. The builder creates a merged ESP32-S3 `.bin` for [flashing at address `0x0`](https://esptool.spacehuhn.com/).
 
 The sender starts from **Shinygati's ESP32-S3 Download Play firmware base** in [GBARunner 3 Celio 1.2.2](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2) and uses transfer handling from its **1.2.5 ESP32-S3 builder**. This generator changes the advertised program description, rebuilds the embedded Download Play assets for the selected `.nds`, and uses an 8 MB flash layout by default. The original Celio project and release are separate.
 
@@ -71,10 +71,10 @@ Run **Build CLI.cmd** from this folder if you want to specify paths directly:
 
 The `--flash-size` choices are `4MB`, `8MB`, and `16MB`. The ESP-IDF linker checks that the generated app fits its partition. When using a toolchain bundle, the builder temporarily maps its discovered location to an available drive letter for the Windows Xtensa compiler, regardless of where you extract the ZIP. It removes that mapping when the build ends. An installed `C:\Espressif` toolchain does not need the mapping.
 
-## Source, privacy, and roadmap
+## Source and privacy
 
 The original ESP32-S3 sender firmware base was developed by **Shinygati** for [GBARunner 3 Celio 1.2.2 Download Play](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.2); this generator uses its later [1.2.5 transfer logic](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.2.5). The original [HaxxStation announcement](https://gbatemp.net/threads/haxxstation-ds-download-station-exploit.473648/) credits **shutterbug2000, Gericom, and Apache Thunder** for the exploit. **Gericom** also made the [dspatch patcher](https://github.com/Gericom/dspatch), ported here to Python for the pinned patching path. **FIX94** wrote the Wii DS ROM Sender reference used for parts of the Download Play framing.
 
 Build inputs and generated firmware stay on the local PC. The temporary patched program and compiled files are removed when the build completes. The generated `.bin` contains the selected program and Station-derived assets, so keep it private if those inputs are private. The clean release ZIP contains source and instructions only.
 
-Version 1.0.0 supports **ESP32-S3**. A future update is planned for **ESP-32S, ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6**. Those ports are outside this release and require their own flash images and hardware checks. No date is promised.
+This folder builds only for **ESP32-S3**. The current [v1.1.0 release](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.1.0) has separate builders for the original ESP32/ESP32S, S2, C3, C5, and C6. Use the folder matching your board chip.

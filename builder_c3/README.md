@@ -19,7 +19,9 @@ The chip is fixed to `esp32c3` by `target.json`. The file picker starts with a *
 3. [Flash the generated `.bin` at address `0x0`](https://esptool.spacehuhn.com/) to a **ESP32-C3** board through its serial/COM port. Match the chip and selected flash capacity to the board.
 4. On the DS, open **DS Download Play**, select **HaxxStation**, and choose the program. If connection fails, drops, or download progress stalls for over 15 seconds, reset the DS and ESP32 and retry.
 
-`Build CLI.cmd` provides command-line help. `build.py --help` documents `--station`, `--bios`, `--nds`, `--output`, `--chip`, and `--flash-size`. The builder refuses to overwrite an existing output, validates its inputs, and checks image and partition sizes. Generic `.nds` files do not have a standard GBA BIOS slot; **BIOS embedded: no** is normal unless the exact reserved GBARunner slot exists.
+The DS menu may show the legacy description **GBARunner3 cartridge boot** even when you selected a different `.nds`. This is the menu label; the sender still transfers the program chosen during the build.
+
+`Build CLI.cmd` forwards command-line arguments to `build.py`. From a terminal in this folder, run `python build.py --help` to see `--station`, `--bios`, `--nds`, `--output`, `--chip`, and `--flash-size`. The builder refuses to overwrite an existing output, validates its inputs, and checks image and partition sizes. Generic `.nds` files do not have a standard GBA BIOS slot; **BIOS embedded: no** is normal unless the exact reserved GBARunner slot exists.
 
 The release contains source and instructions, not your Nintendo dump, BIOS, selected program, or generated `.bin`. A generated image includes Station-derived data and your selected program, so keep it private if the inputs are private. The first run may fetch the pinned [dspatch](https://github.com/Gericom/dspatch) source file, which the builder checks by hash.
 

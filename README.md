@@ -19,7 +19,7 @@ Get the **single `DS-Download-Play-Sender-Generator-v1.1.0.zip`** from the [v1.1
 
 The owner confirmed DS hardware success with all six board families. These tests establish the tested sender and program paths, **not compatibility with every `.nds` or every flash capacity**. A small program can fit a smaller board; a program below the input limit can still exceed the selected flash layout's app partition. The builder reports that error rather than creating an oversized image. Choose the **actual** flash capacity of your board for S3/S2/C3/C5/C6; the builder does not scan it. The original ESP32 file picker deliberately uses a safe 4 MB layout without a size question. Its advanced command line supports a 3 MiB input on a known 8 MB or 16 MB board; that larger-layout path has only been linked locally.
 
-No Station dump, BIOS, selected program, generated firmware, or cartridge data is included in the release. The [S3 source](builder_s3/), [original ESP32 source](builder_esp32/), [S2 source](builder_s2/), [C3 source](builder_c3/), [C5 source](builder_c5/), and [C6 source](builder_c6/) are separate. Their `README.md` files provide chip-specific details. The preserved S3 and original ESP32 guides describe their earlier releases; **this page and the [v1.1.0 bundle guide](BUNDLE_README_v1.1.0.md) describe the current six-chip package**.
+No Station dump, BIOS, selected program, generated firmware, or cartridge data is included in the release. The [S3 source](builder_s3/), [original ESP32 source](builder_esp32/), [S2 source](builder_s2/), [C3 source](builder_c3/), [C5 source](builder_c5/), and [C6 source](builder_c6/) are separate. Their `README.md` files provide chip-specific details. The S3 and original ESP32 implementations retain their tested behavior. **This page and the [v1.1.0 bundle guide](BUNDLE_README_v1.1.0.md) describe the current six-chip package**.
 
 ## Install the Windows build tools
 
@@ -37,7 +37,7 @@ If ESP-IDF is elsewhere, the builders can use `IDF_PATH` and `IDF_TOOLS_PATH`, o
 2. Double-click **Build with my files.cmd** inside that folder. If it asks for flash capacity, choose your board's actual value.
 3. Select your own **USA DS Download Station Volume 1** dump, **16 KiB GBA BIOS**, and DS `.nds`. Save to a **new** output `.bin` filename; do not choose an input file as the output. The first build may take several minutes.
 4. [Flash the `.bin` at `0x0`](https://esptool.spacehuhn.com/) to the matching ESP32 chip using its serial/COM port. If your S3 board has two USB-C ports, use the one labeled **COM** to flash; after flashing and resetting, either port can power that board.
-5. On the DS, open **DS Download Play**, select **HaxxStation**, and choose the program.
+5. On the DS, open **DS Download Play**, select **HaxxStation**, and choose the program. On the original ESP32, S2, C3, C5, or C6, the menu may show the legacy description **GBARunner3 cartridge boot**; it still transfers the `.nds` selected during the build.
 
 The builders check Station and BIOS hashes, program sections, flash partition and image sizes, and refuse to overwrite an existing output. Their logs are under each builder's `build/` folder. The requested BIOS is validated, but generic `.nds` files have no standard GBA BIOS location. **BIOS embedded: no** is normal unless the program contains the exact reserved GBARunner BIOS slot. The generated `.bin` includes your selected program and Station-derived data; keep it private if those inputs are private.
 

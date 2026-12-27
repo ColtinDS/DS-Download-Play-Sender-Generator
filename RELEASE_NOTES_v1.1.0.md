@@ -1,15 +1,15 @@
 # DS Download Play Sender Generator 1.1.0
 
-Version **1.1.0** adds separate standalone Download Play builders for **ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6** alongside the existing **ESP32-S3** and **original ESP32/ESP32S** builders. The owner reports successful DS hardware tests for the original S2/C3 candidates and the revised C5/C6 candidates. The C5/C6 radio changes come from the hardware-tested [GBARunner 3 Celio 1.3.0 senders](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.3.0). The S3 and original ESP32 folders are unchanged byte for byte from the v1.0.1 ZIP.
+Version **1.1.0** adds separate standalone Download Play builders for **ESP32-S2, ESP32-C3, ESP32-C5, and ESP32-C6** alongside the existing **ESP32-S3** and **original ESP32/ESP32S** builders. The owner reports successful DS hardware tests for the original S2/C3 candidates and the revised C5/C6 candidates. The C5/C6 radio changes come from the hardware-tested [GBARunner 3 Celio 1.3.0 senders](https://github.com/ColtinDS/GBARunner-3-Celio/releases/tag/v1.3.0). The S3 and original ESP32 builder code and launchers remain byte-identical to the v1.0.1 ZIP; their guides now describe the current six-chip release.
 
 ## One ZIP, six independent builders
 
-Download **`DS-Download-Play-Sender-Generator-v1.1.0.zip`** and extract it anywhere on a Windows PC. ZIP SHA-256: **`3f4128d5e8c185954fcd4027b4254417dae3bf64c600b3a68f78039430de0e99`**. Open the folder matching your board chip and run **Build with my files.cmd**. The release contains source and instructions only; supply your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`.
+Download **`DS-Download-Play-Sender-Generator-v1.1.0.zip`** and extract it anywhere on a Windows PC. ZIP SHA-256: **`fc05d1695830c94b81362dfe79a51d4cc53616cdc8c3aa9b9a318d7c19761ff2`**. Open the folder matching your board chip and run **Build with my files.cmd**. The release contains source and instructions only; supply your own USA DS Download Station Volume 1 dump, 16 KiB GBA BIOS, and DS `.nds`.
 
 | Board | ZIP folder | File-picker `.nds` limit | Initial flash layout | Hardware status |
 | --- | --- | --- | --- | --- |
-| ESP32-S3 | `ESP32-S3/` | 4 MiB | 8 MB | Tested in the earlier release; folder preserved |
-| Original ESP32/ESP32S | `Original-ESP32/` | 2 MiB | Automatic 4 MB | Tested in v1.0.1; folder preserved |
+| ESP32-S3 | `ESP32-S3/` | 4 MiB | 8 MB | Tested in the earlier release; builder logic preserved |
+| Original ESP32/ESP32S | `Original-ESP32/` | 2 MiB | Automatic 4 MB | Tested in v1.0.1; builder logic preserved |
 | ESP32-S2 | `ESP32-S2/` | 3 MiB | 8 MB | Original candidate tested |
 | ESP32-C3 | `ESP32-C3/` | 4 MiB | 8 MB | Original candidate tested |
 | ESP32-C5 | `ESP32-C5/` | 4 MiB | 4 MB | Revised radio candidate tested |
@@ -25,9 +25,9 @@ If HaxxStation does not connect, the link drops, or download progress stalls for
 
 ## Verification
 
-- The S3 folder's 19 files and original ESP32 folder's 20 files match the public v1.0.1 ZIP byte for byte.
+- All 18 non-documentation files in `ESP32-S3/` and all 19 non-documentation files in `Original-ESP32/` match the public v1.0.1 ZIP byte for byte. Their `README.md` files received wording updates only.
 - The S2 and C3 builders retain every tested candidate file except documentation and the GUI's hardware-status sentence. The same applies to the revised C5 and C6 candidates. No transfer, radio, memory layout, or flash setting was changed while integrating them.
-- The release ZIP has **208 entries**: one top-level guide plus six independent source folders. Its contents were checked against the reviewed source. It contains no Nintendo dump, BIOS, selected `.nds`, or generated `.bin`.
+- The release ZIP has **208 entries**: one top-level guide plus six independent source folders. Its contents were checked against the reviewed source. It contains no Nintendo dump, BIOS, selected `.nds`, or generated `.bin`. The documentation refresh changed only Markdown files.
 - Hardware success applies to the tested sender paths. Maximum-size inputs, other programs, and the original ESP32 advanced layouts are not all hardware-tested.
 
 ## Credits

@@ -24,9 +24,9 @@ The owner observed intermittent connection and transfer quirks. If HaxxStation o
 
 **Known compatibility limit:** [Flappy Bird DS](https://polymars.itch.io/flappy-bird-ds) transferred but black-screened after the final Nintendo logo; **FallingBird DS worked** in the owner's S3 hardware test. **Aperture Science DS** began booting but then white-screened. [Its installation instructions](https://www.gamebrew.org/wiki/Aperture_Science_DS#Installation) require NitroFS and an `asds` folder beside the `.nds` on a flashcart. Missing file access through Download Play is a plausible cause, but the screen alone does not identify the exact failing call. The 4 MiB input limit does not guarantee program compatibility.
 
-## Planned update
+## Later releases
 
-The v1.0.0 release includes only ESP32-S3. Version 1.0.1 later added a separate original ESP-32/ESP-32S builder after a hardware test. ESP32-S2, C3, C5, and C6 still need their own hardware verification before release.
+The v1.0.0 release included only ESP32-S3. Version 1.0.1 later added the original ESP-32/ESP-32S builder, and [v1.1.0](https://github.com/ColtinDS/DS-Download-Play-Sender-Generator/releases/tag/v1.1.0) added separate S2, C3, C5, and C6 builders after hardware tests.
 
 ## Credits
 

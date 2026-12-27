@@ -6,6 +6,7 @@
 - Brought the revised C5/C6 radio startup and transmit settings from the hardware-tested GBARunner 3 Celio 1.3.0 senders into their standalone generators.
 - Preserved the ESP32-S3 and original ESP32 builder implementations from the earlier releases. Every board family keeps its own launcher, source, target setting, and guide.
 - Updated the bundle guide, chip guides, build completion messages, release notes, and source documentation to reflect the confirmed tests and chip-specific flash and `.nds` limits.
+- Clarified the current six-chip status in the S3 and original ESP32 guides, corrected the four new guides' CLI-help wording, and documented their legacy DS menu label. Builder code and firmware are unchanged.
 - No user Station dump, BIOS, selected program, or generated firmware is distributed.
 
 ## 1.0.1
